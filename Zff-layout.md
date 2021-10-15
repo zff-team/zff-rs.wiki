@@ -59,6 +59,7 @@ The layout of the **unencrypted** main header is:
 | number of chunks        | uint64            | 8               |          | The number of chunks in the zff image.
 | signature flag          | uint8             | 1               |          | If an Ed25519 signature for each chunk was calculated, this flag contains 1, otherwise it contains a 0. |
 | Segment size		  | uint64            | 8               |          | The size of the segments. If this value is 0, the segment size is UINT64::MAX = 18446744073709551615 bytes. ;) |
+| Number of segments      | uint64            | 8               |          | The number of segments in this zff image. |
 | Unique segment identifier | int64           | 8               |          | The unique number which is a part of every segment header.
 | Length of data          | uint64            | 8               |          | The length of the image (uncompressed, unencrypted) in bytes.
 
