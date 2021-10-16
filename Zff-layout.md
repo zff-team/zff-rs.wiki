@@ -237,7 +237,8 @@ The segment footer contains all offsets (or startpoints) for the appropriate chu
 | Header version    | uint8             | 1    |		  | The header version. |
 | chunk number	    | uint64	        | 8    |		  | The number of the current chunk. The first chunk number is 1. |
 | chunk size        | uint64            | 8    |		  | The size of this chunk. |
-| CRC32		    | uint32		| 4    |		  | A CRC32 to check the integrity of this chunk. Note: To check the authenticity or the integrity of the image, you should use the ed25519 signature or the hash value(s). This CRC32 is only to identify copy errors or similar issues.
+| CRC32		    | uint32		| 4    |		  | A CRC32 to check the integrity of this chunk. Note: To check the authenticity or the integrity of the image, you should use the ed25519 signature or the hash value(s). This CRC32 is only to identify copy errors or similar issues. |
+| error flag        | uint8             | 1    |                  | The flag is set to 1 if the contents of this chunk were zeroed due to read errors of the input medium (I/O read error). |
 | ed25519 signature | bytes	        | 64   |:ballot_box_with_check: | This field is **optional**. A hash value is not sufficient to guarantee the authenticity of the data (after all, it can simply be recalculated after the data has been manipulated). The Ed25519 signature is used for this purpose. This is calculated per chunk using the private/public key method and stored in the header. If the data is manipulated, it can be determined exactly in which chunk this took place. |
 
 # data section layout
