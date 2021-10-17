@@ -147,6 +147,7 @@ The compression header contains all information used for the data compression. h
 | Header version               | uint8      | 1               | The header version. |
 | compression algorithm flag   | uint8      | 1               | The used compression algorithm flag value. The [compression algorithm flag](#compression-algorithm-flag) section shows you the appropriate algorithm of the flag value. |
 | compression level            | uint8      | 1               | The used compression level |
+| compression threshold        | float32    | 4               | This is the required threshold for the compressed data. If this threshold is not reached, the corresponding chunk is not compressed. As an example: If the threshold value is 1.5, there must also be at least a compression ratio (uncompressed size / compressed size = compression ratio) of 1.5 for the data to be stored in compressed form. The default value for this is 1.05. |
 
 ### compression algorithm flag
 The available compression algorithms with the corresponding flag values.
