@@ -219,6 +219,7 @@ The segment header describes the current segment.
 | Unique identifier      | int64      	  | 8               | An unique **identifier of the image**. Segments of the same zff image have the same identifier. This is an int64 (not uint64) random generated value. |
 | Segment number         | uint64         | 8               | The number of the current segment. The first segment starts with the number 1. |
 | length of segment      | uint64         | 8               | The length of the segment in bytes (including the length of the segment header). |
+| footer offset          | uint64         | 8               | The offset where the appropriate segment footer offset starts. |
 
 ## Segment footer layout
 The segment footer contains all offsets (or startpoints) for the appropriate chunks.
