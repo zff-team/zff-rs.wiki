@@ -1,0 +1,23 @@
+# General layout Zff version 2
+
+Each Zff container (Yes ... internally, Zff can definitely be called a container, which holds data) always contains a main header and a main footer.
+
+Each Zff container can be split into individual segments (or individual files) - or everything can be packed together into a single file. Either way - each of these files (even if the Zff container consists of only a single segment) has a segment header and a segment footer.
+The main header is always located right at the beginning of the first segment, the main footer is the last element of the last segment (if there is only one segment, then it logically contains both main header and main footer).
+
+At the beginning of each segment there is a segment header and at the end of each segment there is a segment footer (exceptions: the first and last segment, which contain the main header and main footer, respectively).
+
+Within the segments come the individual objects, which can also be split, if segmented.
+
+Below you can see a representation of a non-split Zff container:
+
+IMAGE-ZFF-GENERAL-Layout
+
+Below you can see a representation of a segmented container into 2 segments:
+
+IMAGE-ZFF-SEGMENT-Layout
+
+Below you can see a representation of a segmented container into 4 segments
+
+IMAGE-ZFF-SEGMENT-Multi
+
