@@ -35,7 +35,7 @@ Some header contains structure objects. Each structure starts with a sequence of
 
 ## Main header
 
-#### Version 1:
+### Version 1:
 
 #### Unencrypted main header
 
@@ -56,7 +56,7 @@ Some header contains structure objects. Each structure starts with a sequence of
 | Unique segment identifier | int64             | 8               |          | The unique number which is a part of every segment header. **Attention**: This is not an unsigned int.|
 | Length of data            | uint64            | 8               |          | The length of the image (uncompressed, unencrypted) in bytes.
 
-IMAGE-Version1
+![Main header version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v1_main_header_layout.png)
 
 #### Encrypted main header
 
@@ -80,7 +80,7 @@ The encryption flag shows you, if the data section is not encrypted, or the data
 | 1     | data encryption |
 | 2     | data + header encryption |
 
-#### Version 2: 
+### Version 2: 
 
 | Name                      | Type       | Length in bytes | Optional                | Description   |
 | ------------------------- |:----------:|:---------------:|:-----------------------:|:------------- |
@@ -91,7 +91,7 @@ The encryption flag shows you, if the data section is not encrypted, or the data
 | Segment size              | uint64     | 8               |                         | The target size of the segments. If this value is 0, the segment size is UINT64::MAX = 18446744073709551615 bytes. ;) |
 | Unique segment identifier | int64      | 8               |                         | The unique number which is a part of every segment header. **Attention**: This is not an unsigned int. |
 
-IMAGE-Version2
+![Main header version 2](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_main_header_layout.png)
 
 ## Encryption header
 
@@ -107,7 +107,7 @@ If the data or the data+the header are encrypted, this header is present (encryp
 | encrypted encryption key              | bytes      | variable        | The encryption key for the encrypted data, in encrypted form. This key itself is encrypted with a password based encryption (PBE). Appropriate information about the PBE can be found in the [PBE header](#pbe-header-layout). 
 | encryption key nonce                  | bytes      | 12              | The nonce/iv for the header encryption.
 
-IMAGE-Version1
+![Encryption header version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_encryption_header.png)
 
 ### encryption algorithms
 
@@ -159,7 +159,7 @@ This structure contains all appropriate information used for the PBE method PBKD
 | salt                        | bytes      | 32              | the salt, used for the PBKDF2. |
 
 
-IMAGE-PBE-Header
+![PBE header version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_pbe_header.png)
 
 ## Compression header
 The compression header contains all information used for the data compression. header parts never be compressed.
@@ -180,7 +180,7 @@ The available compression algorithms with the corresponding flag values.
 | ZSTD      | 1          |
 | LZ4       | 2          |
 
-IMAGE-compression header
+![Compression header version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_compression_header.png)
 
 ## Segment header
 
@@ -198,7 +198,7 @@ The segment header describes the current segment.
 | length of segment      | uint64         | 8               | The length of the segment in bytes (including the length of the segment header). |
 | footer offset          | uint64         | 8               | The offset where the appropriate segment footer offset starts. |
 
-IMAGE-Segment header v1
+![Segment header version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v1_segment_header_layout.png)
 
 ### Version 2
 
@@ -210,7 +210,7 @@ IMAGE-Segment header v1
 | Unique identifier      | int64          | 8               | An unique **identifier of the image**. Segments of the same zff image have the same identifier. This is an int64 (not uint64) random generated value. |
 | Segment number         | uint64         | 8               | The number of the current segment. The first segment starts with the number 1. |
 
-IMAGE-Segment header v2
+![Segment header version 2](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_segment_header_layout.png)
 
 
 ## description header
@@ -233,7 +233,7 @@ Several fields are **not required** as you can see below. This header has also a
 | Acquisition start timestamp | uint64     | "as"       | :ballot_box_with_check: | Contains the UNIX timestamp of the start of the acquisition. |
 | Acquisition end timestamp   | uint64     | "ae"       | :ballot_box_with_check: | Contains the UNIX timestamp of the end of the acquisition. |
 
-IMAGE-Version1
+![Description header version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v1_description_header_layout.png)
 
 ### Version 2
 
@@ -257,7 +257,7 @@ But you are not obliged to specify an "examiner name". Then the hashmap is corre
 |   "ex"     | The examiner name.     |
 |   "no"     | If you want to store some additional notes. |
 
-IMAGE-Version2
+![Description header version 2](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_description_header_layout.png)
 
 ## hash header
 
@@ -295,8 +295,6 @@ Version 1 and version 2 are the same: only the version number is different becau
 | ed25519 signature | bytes      | 64              | :ballot_box_with_check: | Only the corresponding hash value is signed with the private key. This allows the authenticity of the data to be guaranteed (provided the underlying cryptographic hash function is not broken), but in the event of manipulation it is not possible to determine which data has been manipulated. For this purpose, the per chunk signature must be activated.|
 
 
-IMAGE-Version
-
 #### Hash types flag
 | Algorithm             | type value |
 |-----------------------|:----------:|
@@ -305,6 +303,7 @@ IMAGE-Version
 | SHA512                | 2          |
 | SHA3-256              | 3          |
 
+![Hash header](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v1_hash_header_layout.png)
 
 ## signature flag
 
@@ -372,8 +371,7 @@ Keys and values are strings.
 | 3          | symlink     |
 | 4          | hardlink    |
 
-
-IMAGE-Fileheader
+![File header](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_file_header_layout.png)
 
 ## object header
 
@@ -411,6 +409,8 @@ IMAGE-Fileheader
 | 0          | physical dump     |
 | 1          | logical container |
 
+![Object header](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_object_header.png)
+
 ## chunk header
 
 | Name              | Type       | Length in bytes | optional                | description    |
@@ -430,3 +430,5 @@ IMAGE-Fileheader
 | ---------- |:-----------------------------------------------------------------------------------------------------------------------:|
 | 0x00000001 | The flag is set to 1 if the contents of this chunk were zeroed due to read errors of the input medium (I/O read error). |
 | 0x00000010 | The flag is set to 1 if the data in this chunk was compressed.                                                          |
+
+![Chunk header](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v1_chunk_header_layout.png)
