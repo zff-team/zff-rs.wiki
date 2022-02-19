@@ -27,7 +27,7 @@ Each footer (even if each is embedded in another) starts with a sequence of magi
 | Description notes    	 | String          | variable                    | :ballot_box_with_check: | Some notes which can optionally added to the main footer / Zff image. This field uses the identifier "dn". See [how to handle fields with an identifier](#how-to-handle-fields-with-an-identifier) for more details. |
 | Footer start offset  	 | uint64          | 8                           |          			   | Offset of this segment, where the footer starts.                             |
 
-IMAGE
+![Main footer version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/footer_layout/zff_v2_main_footer_layout.png)
 
 ## Segment footer
 
@@ -41,6 +41,8 @@ The segment footer contains all offsets (or startpoints) for the appropriate chu
 | footer length     | uint64       | 8                       | The length of the footer in bytes, beginning with the number of magic bytes. |
 | footer version    | uint8        | 1                       | The footer version. |
 | Offsets           | uint64 array | <Number of offsets> * 8 | The offsets to the chunks. Default is array-index+1 == chunk number. |
+
+![Segment footer version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/footer_layout/zff_v1_segment_footer_layout.png)
 
 ### Version 2
 
@@ -57,7 +59,7 @@ The segment footer contains all offsets for the appropriate chunks, object heade
 | Chunk offsets (Hashmap)		 | <uint64, uint64> | <Number of offsets> * 8     | The offsets to the chunks. |
 | footer offset     			 | uint64           | 8                           | The offset where the segment footer starts. |
 
-IMAGE
+![Segment footer version 2](https://github.com/ph0llux/zff/blob/gh-pages/assets/footer_layout/zff_v2_segment_footer_layout.png)
 
 ## Physical object footer
 
@@ -75,7 +77,8 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | Number of chunks            | uint64       | 8                       | Number of chunks for this object. |
 | hash header v2              | object       | var                     | The appropriate HashHeader version 2 for this image. |
 
-IMAGE
+![Physical object footer version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/footer_layout/zff_v2_physical_object_footer_layout.png)
+
 
 ## Logical object footer
 
@@ -91,7 +94,7 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | HashMap: <Filenumber, FileFooter segment number> | <uint64, uint64> | <Number of footers> * 2*8 | Contains the segment number, where you will find the appropriate FileFooter. |
 | HashMap: <Filenumber, FileFooter offsets>         | <uint64, uint64> | <Number of offsets> * 2*8 | Contains all offsets (of the appropriate segments) of the start values of the file footers . |
 
-IMAGE
+![Logical object footer version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/footer_layout/zff_v2_logical_object_footer_layout.png)
 
 ## File footer
 
@@ -107,4 +110,4 @@ IMAGE
 | Number of chunks            | uint64     | 8               | Number of chunks for this file object.                                                                                         |
 | Length of data              | uint64     | 8               | The length of the file (uncompressed, unencrypted) in bytes. If the File has type "directory" or "symlink", the size is 0. 	  |
 
-IMAGE
+![File footer version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/footer_layout/zff_v2_file_footer_layout.png)

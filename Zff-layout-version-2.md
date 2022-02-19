@@ -11,13 +11,13 @@ Within the segments come the individual objects, which can also be split, if seg
 
 Below you can see a representation of a non-split Zff container:
 
-IMAGE-ZFF-GENERAL-Layout
+![General layout](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_general_layout.png)
 
 Below you can see a representation of a segmented container into 2 segments:
 
-IMAGE-ZFF-SEGMENT-Layout
+![Segmented layout](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_segment_layout.png)
 
 Below you can see a representation of a segmented container into 4 segments
 
-IMAGE-ZFF-SEGMENT-Multi
+![Segmented multi layout](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_segment_layout_multi.png)
 
