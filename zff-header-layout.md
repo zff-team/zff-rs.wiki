@@ -238,7 +238,7 @@ Several fields are **not required** as you can see below. This header has also a
 ### Version 2
 
 | Name                   	  | Type       		 | description |
-|-----------------------------|:----------------:|:----------:|:---------:|:------------|
+|-----------------------------|:----------------:|:----------:|
 | Magic bytes                 | 0x7A666664 		 | Start value to identify the header. |
 | Header length in bytes      | uint64     		 | The length of the header in bytes, beginning with the number of magic bytes. |
 | Header version              | uint8      		 | The header version. |
@@ -348,20 +348,21 @@ The signature flag shows you, if there is no signature present, or just the hash
 ### file metadata extended information
 
 Keys and values are strings.
-\*\*
+
+The table shown below is not exhaustive and can be extended as desired. In particular, Apple's MDItems cannot all be listed in this wiki.
+In principle, any key-value pairs can be stored here.
+Only a few are predefined (e.g. UID or GID) to ensure a certain compatibility between individual implementations.
 
 | Key              | Description                                             | Available on |
 | ---------------- |:--------------------------------------------------------|:------------:|
 | devid            | The ID of the device which has contained the file.\*    | Unix         |
 | inode            | The inode number of the file.                           | unix         |
-| mode             | The rights of the file.\*                               | unix         |
+| mode             | The permissions of the file. Will be stored as decimal value, following the [layout of POSIX types and modes](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/sys_stat.h.html). | unix         |
 | uid              | The user id of the file.                                | unix         |
 | gid              | The group id of the file.                               | unix         |
 | dwFileAttributes | The value of the dwFileAttributes field.                | windows      |
 | <Apple MdItem>   | Could represent any MdItem entry of a file on an Apple file system. However, there are too many to list them all here now. Have a look at the [Apple documentation](https://developer.apple.com/documentation/coreservices/file_metadata/mditem). | MacOS |
 
-\*(TODO: needs more explanation)
-\*\*TODO: This list is non exhaustive
 
 ### file type flags
 
