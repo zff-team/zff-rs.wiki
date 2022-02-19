@@ -296,6 +296,7 @@ Version 1 and version 2 are the same: only the version number is different becau
 
 
 #### Hash types flag
+
 | Algorithm             | type value |
 |-----------------------|:----------:|
 | Blake2b-512 (default) | 0          |
@@ -378,7 +379,7 @@ Keys and values are strings.
 ### unencrypted variant
 
 | Name                  | Type       | Length in bytes | Optional     | description     |
-| --------------------- |:----------:|:---------------:|:------------ |                 |
+| --------------------- |:----------:|:---------------:|:------------ |:----------------|
 | Magic bytes           | 0x7A66664F | 4               |              | Start value to identify the header.  |
 | Header length         | uint64     | 8               |              | The length of the header in bytes, beginning with the number of magic bytes.   |
 | Header version        | uint8      | 1               |              | The header version.       |
