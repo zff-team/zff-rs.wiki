@@ -31,7 +31,7 @@ Some header contains structure objects. Each structure starts with a sequence of
 
 ### header length
 
-> The header length is the length of the header in bytes, including the magic bytes, the header length itself, the header version and all other content. A good example for this is the compression header, which has a header length of exactly 15 bytes.
+The header length is the length of the header in bytes, including the magic bytes, the header length itself, the header version and all other content. A good example for this is the compression header, which has a header length of exactly 15 bytes.
 
 ## Main header
 
