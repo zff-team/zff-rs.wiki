@@ -89,6 +89,8 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | Magic bytes                                      | 0x7A66664C       | 4                         | Start value to identify the footer. |
 | footer length                                    | uint64           | 8                         | The length of the footer in bytes, beginning with the number of magic bytes. |
 | footer version                                   | uint8            | 1                         | The footer version. |
+| Acquisition start timestamp					   | uint64           | 8                         | Contains the UNIX timestamp of the start of the acquisition. |
+| Acquisition end timestamp   					   | uint64           | 8                         | Contains the UNIX timestamp of the end of the acquisition. |
 | HashMap: <Filenumber, FileHeader segment number> | <uint64, uint64> | <Number of footers> * 2*8 | Contains the segment number, where you will find the appropriate FileHeader. |
 | HashMap: <Filenumber, FileHeader offsets>         | <uint64, uint64> | <Number of offsets> * 2*8 | Contains all offsets (of the appropriate segments) of the start values of the file headers . |
 | HashMap: <Filenumber, FileFooter segment number> | <uint64, uint64> | <Number of footers> * 2*8 | Contains the segment number, where you will find the appropriate FileFooter. |
