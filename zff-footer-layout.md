@@ -91,6 +91,7 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | footer version                                   | uint8            | 1                         | The footer version. |
 | Acquisition start timestamp					   | uint64           | 8                         | Contains the UNIX timestamp of the start of the acquisition. |
 | Acquisition end timestamp   					   | uint64           | 8                         | Contains the UNIX timestamp of the end of the acquisition. |
+| Root directory filenumbers                       | uint64 Array     | number of files * 8       | Contains an array/vector of filenumbers, which lies in the root directory of this logical container |
 | HashMap: <Filenumber, FileHeader segment number> | <uint64, uint64> | <Number of footers> * 2*8 | Contains the segment number, where you will find the appropriate FileHeader. |
 | HashMap: <Filenumber, FileHeader offsets>         | <uint64, uint64> | <Number of offsets> * 2*8 | Contains all offsets (of the appropriate segments) of the start values of the file headers . |
 | HashMap: <Filenumber, FileFooter segment number> | <uint64, uint64> | <Number of footers> * 2*8 | Contains the segment number, where you will find the appropriate FileFooter. |
