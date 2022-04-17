@@ -26,6 +26,7 @@ Some header contains structure objects. Each structure starts with a sequence of
 | Magic bytes | structure type                                      |
 |:-----------:|:---------------------------------------------------:|
 | 0x6b646670  | [KDF structure PBKDF2/SHA256](#kdf-structure-pbkdf2--sha256) |
+| 0x6b646670  | [KDF structure Scrypt](#kdf-structure-scrypt) |
 | 0x7a666648  | [Hash value structure](#hash-value-structure) |
 
 
@@ -213,9 +214,10 @@ This structure contains all appropriate information used for the PBE method PBKD
 |-----------------------------|:----------:|:---------------:|:------------|
 | Magic bytes                 | 0x6b646673 | 4               | Start value to identify the structure. |
 | structure length            | uint64     | 8               | The length of the structure in bytes, beginning with the number of magic bytes. |
-| log_n						  | uint8      | 1               | The log2 of the scrypt parameter N |
-| r                           | uint32     | 4               | Memory factor |
-| p                           | uint32     | 4               | parallelism factor |
+| log_n						  | uint8      | 1               | The log2 of the scrypt parameter N. |
+| r                           | uint32     | 4               | Memory factor. |
+| p                           | uint32     | 4               | parallelism factor. |
+| salt                        | bytes      | 32              | the salt, used for the Scrypt-AES algorithm. |
 
 ![PBE header version 2](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_pbe_header.png)
 
