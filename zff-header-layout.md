@@ -97,6 +97,10 @@ The encryption flag shows you, if the data section is not encrypted, or the data
 
 If the data or the data+the header are encrypted, this header is present (encryption flag != 0, see [Encryption flag](#encryption-flag) for further information).
 
+a note about the versions:
+The encryption header in version 1 and 2 are nearly identical - version 1 enthält den PBE header in version 1 und version 2 enthält den PBE header in version 2.
+
+
 | Name                                  | Type       | Length in bytes | description |
 |---------------------------------------|:----------:|:---------------:|:------------|
 | Magic bytes                           | 0x7A666665 | 4               | Start value to identify the header. |
@@ -121,6 +125,10 @@ Current available encryption algorithms for the data encryption.
 ## PBE header
 
 If the data or the data+header of the zff image are encrypted with a password, you will find all needed parameters (e.g. used password based key derivation function, ...) to decrypt the data/header encryption key by this header.
+The PBE header in version 1 and 2 are the same in themselves: the only difference is that version 2 only supports the PBKDF2/SHA256 KDF flag in version 1.
+The PBE header in version 2 supports both flags.
+
+### version 1
 
 | Name                        | Type       | Length in bytes | description |
 |-----------------------------|:----------:|:---------------:|:------------|
@@ -132,34 +140,84 @@ If the data or the data+header of the zff image are encrypted with a password, y
 | KDF parameters    	      | object	   | variable        | A structure used to store the corresponding information for the used KDF. The type of the structure depends on the used KDF. See [KDF parameters](#kdf-parameters) for more details.
 | PBEncryption nonce/IV       | bytes      | 16              | The used nonce/IV for the PBE (e.g. if you use AES-128-CBC, this is the IV). |
 
-### KDF Flag
+#### KDF Flag
 | Scheme         | type value |
 |----------------|:----------:|
 | PBKDF2/SHA256	 | 0          |
 
-### Encryption scheme Flag
+#### Encryption scheme Flag
 | Scheme         | type value |
 |----------------|:----------:|
 | AES128CBC      | 0          |
 | AES256CBC      | 1          |
 
-### KDF parameters
+#### KDF parameters
 
 The parameters for the available [KDFs](#KDF-flag) are stored in corresponding substructures.:
 
-###### KDF structure PBKDF2 / SHA256
+##### KDF structure PBKDF2 / SHA256
 
-This structure contains all appropriate information used for the PBE method PBKDF2-SHA256.
+This structure contains all appropriate information used for the PBE method PBKDF2-SHA256 for the PBE header version 1(!).
 
 | Name                        | Type       | Length in bytes | description |
 |-----------------------------|:----------:|:---------------:|:------------|
 | Magic bytes                 | 0x6b646670 | 4               | Start value to identify the structure. |
 | structure length            | uint64     | 8               | The length of the structure in bytes, beginning with the number of magic bytes. |
-| iterations                  | uint16     | 2               | the number of iterations used in the PBKDF2. |
+| iterations                  | uint32     | 4               | the number of iterations used in the PBKDF2. |
 | salt                        | bytes      | 32              | the salt, used for the PBKDF2. |
 
+![PBE header version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v1_pbe_header.png)
 
-![PBE header version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_pbe_header.png)
+### version 2
+
+| Name                        | Type       | Length in bytes | description |
+|-----------------------------|:----------:|:---------------:|:------------|
+| Magic bytes                 | 0x7A666670 | 4               | Start value to identify the header. |
+| Header length in bytes      | uint64     | 8               | The length of the header in bytes, beginning with the number of magic bytes. |
+| Header version              | uint8      | 1               | The header version. |
+| KDF flag		      		  | uint8      | 1               | The flag value shows you the used [key derivation function](#kdf-flag).
+| encryption scheme flag      | uint8	   | 1  	         | The flag value shows you the used [encryption scheme](#encryption-scheme-flag) for the password based encryption. |
+| KDF parameters    	      | object	   | variable        | A structure used to store the corresponding information for the used KDF. The type of the structure depends on the used KDF. See [KDF parameters](#kdf-parameters) for more details.
+| PBEncryption nonce/IV       | bytes      | 16              | The used nonce/IV for the PBE (e.g. if you use AES-128-CBC, this is the IV). |
+
+#### KDF Flag
+| Scheme         | type value |
+|----------------|:----------:|
+| PBKDF2/SHA256	 | 0          |
+| Scrypt		 | 1          |
+
+#### Encryption scheme Flag
+| Scheme         | type value |
+|----------------|:----------:|
+| AES128CBC      | 0          |
+| AES256CBC      | 1          |
+
+#### KDF parameters
+
+The parameters for the available [KDFs](#KDF-flag) are stored in corresponding substructures.:
+
+##### KDF structure PBKDF2 / SHA256
+
+This structure contains all appropriate information used for the PBE method PBKDF2-SHA256 for the PBE header version 2(!).
+
+| Name                        | Type       | Length in bytes | description |
+|-----------------------------|:----------:|:---------------:|:------------|
+| Magic bytes                 | 0x6b646670 | 4               | Start value to identify the structure. |
+| structure length            | uint64     | 8               | The length of the structure in bytes, beginning with the number of magic bytes. |
+| iterations                  | uint32     | 4               | the number of iterations used in the PBKDF2. |
+| salt                        | bytes      | 32              | the salt, used for the PBKDF2. |
+
+##### KDF structure scrypt
+
+| Name                        | Type       | Length in bytes | description |
+|-----------------------------|:----------:|:---------------:|:------------|
+| Magic bytes                 | 0x6b646673 | 4               | Start value to identify the structure. |
+| structure length            | uint64     | 8               | The length of the structure in bytes, beginning with the number of magic bytes. |
+| log_n						  | uint8      | 1               | The log2 of the scrypt parameter N |
+| r                           | uint32     | 4               | Memory factor |
+| p                           | uint32     | 4               | parallelism factor |
+
+![PBE header version 2](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v2_pbe_header.png)
 
 ## Compression header
 The compression header contains all information used for the data compression. header parts never be compressed.
