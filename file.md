@@ -42,6 +42,6 @@ More than one chunk header <-> "Path to linked file" array combination may occur
 | Name                |      Type               | Length in bytes         | description                                               |
 |---------------------|:-----------------------:|:-----------------------:|:----------------------------------------------------------|
 | Chunk header		  | Chunk header object     | Variable                | The chunk header for this hardlink.				          |
-| file number         | uint64                  | 8                       | contains the file number to the file of the parent object | 
+| file number         | uint64                  | 8                       | contains the file number to the file of the twin object | 
 
 ![File layout](https://github.com/ph0llux/zff/blob/gh-pages/assets/zffv2/zff_v2_file_layout.png)
