@@ -25,6 +25,4 @@ Finally, an object footer follows again. However, this differs from that of a ph
 
 ![Logical object layout](https://github.com/ph0llux/zff/blob/gh-pages/assets/zffv2/zff_v2_logical_object_layout.png)
 
-[![CC BY-SA 4.0][cc-by-sa-image]][cc-by-sa]
-
-[cc-by-sa-image]: https://licensebuttons.net/l/by-sa/4.0/88x31.png
+[![CC BY SA 4.0](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/)
