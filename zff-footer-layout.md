@@ -114,3 +114,7 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | Length of data              | uint64     | 8               | The length of the file (uncompressed, unencrypted) in bytes. If the File has type "directory" or "symlink", the size is 0. 	  |
 
 ![File footer version 1](https://github.com/ph0llux/zff/blob/gh-pages/assets/footer_layout/zff_v2_file_footer_layout.png)
+
+[![CC BY-SA 4.0][cc-by-sa-image]][cc-by-sa]
+
+[cc-by-sa-image]: https://licensebuttons.net/l/by-sa/4.0/88x31.png

@@ -21,3 +21,6 @@ Below you can see a representation of a segmented container into 4 segments
 
 ![Segmented multi layout](https://github.com/ph0llux/zff/blob/gh-pages/assets/zffv2/zff_v2_segment_layout_multi.png)
 
+[![CC BY-SA 4.0][cc-by-sa-image]][cc-by-sa]
+
+[cc-by-sa-image]: https://licensebuttons.net/l/by-sa/4.0/88x31.png

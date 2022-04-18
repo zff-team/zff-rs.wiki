@@ -7,3 +7,7 @@ The data can be stored compressed and uncompressed and afterwards optionally enc
 ![Chunking Flowchart](https://github.com/ph0llux/zff/blob/gh-pages/assets/chunking.png?raw=true)
 
 These are then simply written one after the other. That means: X bytes are read and chunked - then the next X bytes are read, chunked again and appended to the previous chunk - and so on.
+
+[![CC BY-SA 4.0][cc-by-sa-image]][cc-by-sa]
+
+[cc-by-sa-image]: https://licensebuttons.net/l/by-sa/4.0/88x31.png
