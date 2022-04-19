@@ -21,4 +21,27 @@ Below you can see a representation of a segmented container into 4 segments
 
 ![Segmented multi layout](https://github.com/ph0llux/zff/blob/gh-pages/assets/zffv2/zff_v2_segment_layout_multi.png)
 
+The following header versions are used in zff v2:
+| Header | version |
+|:------:|:-------:|
+| Main header | 2 |
+| Description header | 2 |
+| File header | 1 |
+| Object header | 1 |
+| Encryption header | 2 |
+| PBE header | 2 |
+| Compression header | 1 |
+| Segment header | 2 |
+| Hash header | 2 |
+| Chunk header | 1 |
+
+The following footer versions are used in zff v2:
+| Footer | version |
+|:------:|:-------:|
+| Main footer | 1 |
+| Segment footer | 2 |
+| File footer | 1 |
+| Object footer physical | 1 |
+| Object footer logical | 1 |
+
 [![CC BY SA 4.0](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/)
