@@ -25,5 +25,3 @@ A field with an identifier is special. The following is an example of a string w
 | identifier            | String | =identifier length  | The identifier itself. |
 | length of the String  | uint64 | 8                   | The length of the string, in the following field. |
 | Value (String) itself | String | variable            | The String value itself. |
-
-[![CC BY SA 4.0](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/)
