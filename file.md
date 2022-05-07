@@ -45,5 +45,3 @@ More than one chunk header <-> "Path to linked file" array combination may occur
 | file number         | uint64                  | 8                       | contains the file number to the file of the twin object | 
 
 ![File layout](https://github.com/ph0llux/zff/blob/gh-pages/assets/zffv2/zff_v2_file_layout.png)
-
-[![CC BY SA 4.0](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/)
