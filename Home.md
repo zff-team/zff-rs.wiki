@@ -7,7 +7,7 @@ Until version 2 is released as stable, it should be used for testing purposes on
 #### Table of Contents
 
 ##### Version 2
-[Zff version 2 layout](https://github.com/ph0llux/zff/wiki/Zff-layout-version-2)\
+[Zff version 2 layout](https://github.com/ph0llux/zff/wiki/Zff-layout-version-2)
 
 ##### Version 1
 [Zff version 1 layout (deprecated)](https://github.com/ph0llux/zff/wiki/Zff-layout-version-1)
