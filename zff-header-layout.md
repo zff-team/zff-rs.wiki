@@ -494,5 +494,3 @@ Only a few are predefined (e.g. UID or GID) to ensure a certain compatibility be
 | 0x00000010 | The flag is set to 1 if the data in this chunk was compressed.                                                          |
 
 ![Chunk header](https://github.com/ph0llux/zff/blob/gh-pages/assets/header_layout/zff_v1_chunk_header_layout.png)
-
-[![CC BY SA 4.0](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/)
