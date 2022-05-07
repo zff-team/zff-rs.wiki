@@ -43,5 +43,3 @@ The following footer versions are used in zff v2:
 | File footer | 1 |
 | Object footer physical | 1 |
 | Object footer logical | 1 |
-
-[![CC BY SA 4.0](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/)
