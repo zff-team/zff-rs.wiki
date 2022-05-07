@@ -22,5 +22,3 @@ Between the respective segment header and segment footer lies the chunked data, 
 ## Header layouts
 The [main header](#main-header-layout) contains several other headers (e.g. a compression header, a description header, ...). Each header starts with some magic bytes, followed by the header length and the header version.
 You can take a look at the [Header section](https://github.com/ph0llux/zff/wiki/Zff-header-layout), if you are interested.
-
-[![CC BY SA 4.0](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/)
