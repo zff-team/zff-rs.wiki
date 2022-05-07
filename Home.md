@@ -15,5 +15,3 @@ Until version 2 is released as stable, it should be used for testing purposes on
 ##### Deep diving
 [Chunking](https://github.com/ph0llux/zff/wiki/Chunking)\
 [File name layout](https://github.com/ph0llux/zff/wiki/File-names)
-
-[![CC BY SA 4.0](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/)
