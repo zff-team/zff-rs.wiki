@@ -13,5 +13,3 @@ There are two key derivation functions and two encryption schemes supported:
 | Scrypt | [RFC 7914 section 7.1](https://datatracker.ietf.org/doc/html/rfc7914#section-7.1) |
 
 The [reference library](https://github.com/ph0llux/zff) uses the [PKCS#5 PBES2 implementation of the RustCrypto-Team](https://docs.rs/pkcs5/latest/pkcs5/pbes2/index.html) for the password based encryption of the encryption key(s).
-
-[![CC BY SA 4.0](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/)
