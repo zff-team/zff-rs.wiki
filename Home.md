@@ -1,1 +1,1 @@
-Moved to [https://zff.dev/documentation](https://zff.dev/documentation)
+Moved to [https://zff.dev/docs](https://zff.dev/docs)
