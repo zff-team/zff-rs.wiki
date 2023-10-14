@@ -1,1 +1,136 @@
-.
+This area contains the appropriate structure of the footers.
+
+## Magic bytes
+
+Each footer (even if each is embedded in another) starts with a sequence of magic bytes. The following table shows you which footer starts with which magic bytes:
+
+| Magic bytes | footer type |
+|:-----------:|:-----------:|
+| 0x7A66664D  | [Main footer](#main-footer) |
+| 0x7A666646  | [Segment footer](#segment-footer) |
+| 0x7a666650  | [Physical object footer](#physical-object-footer) |
+| 0x7A66664C  | [Logical object footer](#logical-object-footer) |
+| 0x7A666649  | [File footer](#file-footer) |
+
+## Main footer
+
+The main footer contains several informations about the zff container and is the "starting point" of your container.
+
+### Version 2
+
+| Name                	 | Type            | Length in bytes             | optional 			   | description                                                                  |
+| ---------------------- |:---------------:|:---------------------------:|:-----------------------:|:---------------------------------------------------------------------------- |
+| Magic bytes         	 | 0x7A66664D      | 4                           |         			 	   | Start value to identify the footer.                                          |
+| Footer length       	 | uint64          | 8                           |          			   | The length of the footer in bytes, beginning with the number of magic bytes. |
+| Footer version      	 | uint8           | 1                           |          			   | The footer version.                                                          |
+| Number of segments  	 | uint64          | 8                           |          			   | The number of segments in this zff container.                                |
+| ObjectHeader (BTreeMap) | \<uint64,uint64\> | \<Number of headers\> * 2 * 8 |		    			   | Sorted Hashmap of the object-number and the segment number where the appropriate object header could be found. |
+| ObjectFooter (BTreeMap) | \<uint64,uint64\> | \<Number of headers\> * 2 * 8 |		    			   | Sorted Hashmap of the object-number and the segment number where the appropriate object footer could be found. |
+| ChunkMaps (BTreeMap)    | \<uint64,uint64\> | \<Number of Maps\> * 2 * 8    |                         | Sorted Hashmap of the ChunkMap offsets. Contains the highest Chunk number of the ChunkMap and the appropriate segment number. |
+| Description notes    	 | String          | variable                    | :ballot_box_with_check: | Some notes which can optionally added to the main footer / Zff image. This field uses the identifier "dn". See [how to handle fields with an identifier](#how-to-handle-fields-with-an-identifier) for more details. |
+| Footer start offset  	 | uint64          | 8                           |          			   | Offset of this segment, where the footer starts.                             |
+
+## Segment footer
+
+The segment footer contains all offsets for the appropriate chunks, object header and object footer.
+
+### Version 3
+
+| Name              			 | Type             | Length in bytes             | description |
+|--------------------------------|:----------------:|:---------------------------:|:------------|
+| Magic bytes       			 | 0x7A666646       | 4                           | Start value to identify the footer. |
+| footer length     			 | uint64           | 8                           | The length of the footer in bytes, beginning with the number of magic bytes. |
+| footer version    			 | uint8            | 1                       	  | The footer version. |
+| length of segment 			 | uint64           | 8                           | The length of the segment in bytes (including the length of the segment header, main header and main footer). |
+| ObjectHeader offsets (BTreeMap) | \<uint64,uint64\>  | \<Number of headers\> * 2 * 8 | Sorted Hashmap of the object-number and the offset where the appropriate object header could be found. |
+| ObjectFooter offsets (BTreeMap) | \<uint64,uint64\>  | \<Number of footers\> * 2 * 8 | Sorted Hashmap of the object-number and the offset number where the appropriate object footer could be found. |
+| ChunkMapTable	(BTreeMap)  	 | \<uint64, uint64\> | \<Number of offsets\> * 8     | Sorted (by chunk numbers) Hashmap of the ChunkMap offsets. Contains the highest Chunk number of the ChunkMap and the appropriate offset of the table.|
+| First chunk number in segment  | uint64           | 8                           | Represents the first chunk number which this segment contains. |
+| footer offset     			 | uint64           | 8                           | The offset where the segment footer starts. |
+
+
+## Physical object footer
+
+The object footer contains all offsets for the appropriate chunks.
+
+### Version 2
+
+| Name                        | Type         | Length in bytes         | description |
+|-----------------------------|:------------:|:-----------------------:|:------------|
+| Magic bytes                 | 0x7a666650   | 4                       | Start value to identify the footer. |
+| footer length               | uint64       | 8                       | The length of the footer in bytes, beginning with the number of magic bytes. |
+| footer version              | uint8        | 1                       | The footer version. |
+| object number               | uint64       | 8                       | The appropriate object number |
+| Acquisition start timestamp | uint64       | 8                       | Contains the UNIX timestamp of the start of the acquisition. |
+| Acquisition end timestamp   | uint64       | 8                       | Contains the UNIX timestamp of the end of the acquisition. |
+| length of data              | uint64       | 8                       | The length of the image (uncompressed, unencrypted) in bytes. |
+| First chunk number          | uint64       | 8                       | The first chunk number, used for this object. |
+| Number of chunks            | uint64       | 8                       | Number of chunks for this object. |
+| hash header v2              | object       | var                     | The appropriate HashHeader version 2 for this image. |
+
+### encrypted variant
+
+| Name                                             | Type             | Length in bytes           | description |
+|--------------------------------------------------|:----------------:|:-------------------------:|:------------|
+| Magic bytes                                      | 0x7a666650       | 4                         | Start value to identify the footer. |
+| footer length                                    | uint64           | 8                         | The length of the footer in bytes, beginning with the number of magic bytes. |
+| footer version                                   | uint8            | 1                         | The footer version. |
+| object number                                    | uint64           | 8                         | The appropriate object number |
+| encrypted data blob                              | bytes            | variable                  | encrypted data blob, can be decrypted by the appropriate key (of the object header). |
+
+## Logical object footer
+
+The object footer contains all offsets (or startpoints) for the appropriate chunks.
+
+### Version 2
+
+| Name                                               | Type             | Length in bytes           | description |
+|----------------------------------------------------|:----------------:|:-------------------------:|:------------|
+| Magic bytes                                        | 0x7A66664C       | 4                         | Start value to identify the footer. |
+| footer length                                      | uint64           | 8                         | The length of the footer in bytes, beginning with the number of magic bytes. |
+| footer version                                     | uint8            | 1                         | The footer version. |
+| object number                                      | uint64           | 8                         | The appropriate object number |
+| Acquisition start timestamp					     | uint64           | 8                         | Contains the UNIX timestamp of the start of the acquisition. |
+| Acquisition end timestamp   					     | uint64           | 8                         | Contains the UNIX timestamp of the end of the acquisition. |
+| Root directory filenumbers                         | uint64 Array     | number of files * 8       | Contains an array/vector of filenumbers, which lies in the root directory of this logical container |
+| BTreeMap: \<Filenumber, FileHeader segment number\> | \<uint64, uint64\> | \<Number of footers\> * 2*8 | Contains the segment number, where you will find the appropriate FileHeader. The map has to be stored sorted by keys (filenumbers).|
+| BTreeMap: \<Filenumber, FileHeader offsets\>        | \<uint64, uint64\> | \<Number of offsets\> * 2*8 | Contains all offsets (of the appropriate segments) of the start values of the file headers . The map has to be stored sorted by keys (filenumbers). |
+| BTreeMap: \<Filenumber, FileFooter segment number\> | \<uint64, uint64\> | \<Number of footers\> * 2*8 | Contains the segment number, where you will find the appropriate FileFooter. The map has to be stored sorted by keys (filenumbers). |
+| BTreeMap: \<Filenumber, FileFooter offsets\>        | \<uint64, uint64\> | \<Number of offsets\> * 2*8 | Contains all offsets (of the appropriate segments) of the start values of the file footers. The map has to be stored sorted by keys (filenumbers). |
+
+### encrypted variant
+
+| Name                                             | Type             | Length in bytes           | description |
+|--------------------------------------------------|:----------------:|:-------------------------:|:------------|
+| Magic bytes                                      | 0x7A66664C       | 4                         | Start value to identify the footer. |
+| footer length                                    | uint64           | 8                         | The length of the footer in bytes, beginning with the number of magic bytes. |
+| footer version                                   | uint8            | 1                         | The footer version. |
+| object number                                    | uint64           | 8                         | The appropriate object number |
+| encrypted data blob                              | bytes            | variable                  | encrypted data blob, can be decrypted by the appropriate key (of the object header). |
+
+## File footer
+
+## Version 2
+
+| Name                        | Type       | Length in bytes | description                                                                                                                    |
+| --------------------------- |:----------:|:---------------:|:------------------------------------------------------------------------------------------------------------------------------ |
+| Magic bytes                 | 0x7A666649 | 4               | Start value to identify the footer.                                                                                            |
+| footer length               | uint64     | 8               | The length of the footer in bytes, beginning with the number of magic bytes.                                                   |
+| footer version              | uint8      | 1               | The footer version.                                                                                                            |
+| file number                 | uint64     | 8               | THe appropriate file number.
+| Acquisition start timestamp | uint64     | 8               | Contains the UNIX timestamp of the start of the acquisition. 																  |
+| Acquisition end timestamp   | uint64     | 8               | Contains the UNIX timestamp of the end of the acquisition. 																	  |
+| Hash header v2              | object     | variable        | This header contains the used hash values and algorithm types (hash header version 2 used here).								  |
+| First chunk number          | uint64     | 8               | The first chunk number, used for this object. 																				  |
+| Number of chunks            | uint64     | 8               | Number of chunks for this file object.                                                                                         |
+| Length of data              | uint64     | 8               | The length of the file (uncompressed, unencrypted) in bytes. If the File has type "directory" or "symlink", the size is 0. 	  |
+
+### encrypted variant
+
+| Name                        | Type       | Length in bytes | description                                                                                                                    |
+| --------------------------- |:----------:|:---------------:|:------------------------------------------------------------------------------------------------------------------------------ |
+| Magic bytes                 | 0x7A666649 | 4               | Start value to identify the footer.                                                                                            |
+| footer length               | uint64     | 8               | The length of the footer in bytes, beginning with the number of magic bytes.                                                   |
+| footer version              | uint8      | 1               | The footer version.                                                                                                            |
+| file number                 | uint64     | 8               | The appropriate file number.
+| encrypted data blob         | bytes      | variable        | encrypted data blob, can be decrypted by the appropriate key (of the object header).                                           |
