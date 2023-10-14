@@ -27,7 +27,7 @@ The main footer contains several informations about the zff container and is the
 | ObjectHeader (BTreeMap) | \<uint64,uint64\> | \<Number of headers\> * 2 * 8 |		    			   | Sorted Hashmap of the object-number and the segment number where the appropriate object header could be found. |
 | ObjectFooter (BTreeMap) | \<uint64,uint64\> | \<Number of headers\> * 2 * 8 |		    			   | Sorted Hashmap of the object-number and the segment number where the appropriate object footer could be found. |
 | ChunkMaps (BTreeMap)    | \<uint64,uint64\> | \<Number of Maps\> * 2 * 8    |                         | Sorted Hashmap of the ChunkMap offsets. Contains the highest Chunk number of the ChunkMap and the appropriate segment number. |
-| Description notes    	 | String          | variable                    | :ballot_box_with_check: | Some notes which can optionally added to the main footer / Zff image. This field uses the identifier "dn". See [how to handle fields with an identifier](#how-to-handle-fields-with-an-identifier) for more details. |
+| Description notes    	 | String          | variable                    | :ballot_box_with_check: | Some notes which can optionally added to the main footer / Zff image. This field uses the identifier "dn". See [how to handle fields with an identifier](https://github.com/ph0llux/zff/wiki/Encoding#how-to-handle-fields-with-an-identifier) for more details. |
 | Footer start offset  	 | uint64          | 8                           |          			   | Offset of this segment, where the footer starts.                             |
 
 ## Segment footer
