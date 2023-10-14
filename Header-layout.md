@@ -1,5 +1,3 @@
-# Zff v3 header layouts
-
 This area contains the appropriate structure of the Zffv3 headers.
 
 ## Magic bytes
