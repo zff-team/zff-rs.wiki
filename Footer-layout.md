@@ -98,6 +98,20 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | BTreeMap: \<Filenumber, FileFooter segment number\> | \<uint64, uint64\> | \<Number of footers\> * 2*8 | Contains the segment number, where you will find the appropriate FileFooter. The map has to be stored sorted by keys (filenumbers). |
 | BTreeMap: \<Filenumber, FileFooter offsets\>        | \<uint64, uint64\> | \<Number of offsets\> * 2*8 | Contains all offsets (of the appropriate segments) of the start values of the file footers. The map has to be stored sorted by keys (filenumbers). |
 
+## virtual object footer
+
+### Version 1
+
+| Name                                               | Type             | Length in bytes           | description |
+|----------------------------------------------------|:----------------:|:-------------------------:|:------------|
+| Magic bytes                                        | 0x7a666656       | 4                         | Start value to identify the footer. |
+| Footer length                                      | uint64           | 8                         | The length of the footer in bytes, beginning with the number of magic bytes. |
+| Footer version                                     | uint8            | 1                         | The footer version. |
+| Object number                                      | uint64           | 8                         | The appropriate object number |
+| Creation timestamp                                 | uint64           | 8                         | Contains the UNIX timestamp of the start of the creation of this object.
+| Passive objects                                    | uint64 Array     | number of files * 8       | Contains all objects which are affected by this virtual object.
+| LayerN Map (BTreeMap)								 | \<uint64, uint64\>| number of offsets * 2 * 8 | Contains all layer N maps (sorted by data offsets). |
+
 ### encrypted variant
 
 | Name                                             | Type             | Length in bytes           | description |

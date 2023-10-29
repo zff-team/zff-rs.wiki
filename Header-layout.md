@@ -357,6 +357,7 @@ These predefined key-values should not be deviated from to ensure a certain stan
 | ---------- |:-----------------:|
 | 0          | physical dump     |
 | 1          | logical container |
+| 2          | virtual object    |
 
 ### Object flags
 
@@ -364,7 +365,7 @@ These predefined key-values should not be deviated from to ensure a certain stan
 | ---------- |:---------------------------:|
 | 00000000   | No flag is set              |
 | 00000001   | encryption flag is set      |
-| 00000010   | hash value signature flag is set       |
+| 00000010   | hash value signature flag is set |
 | 00000100   | object is marked as passive |
 
 ## Chunk header
@@ -399,6 +400,40 @@ These predefined key-values should not be deviated from to ensure a certain stan
 | Name              | Type            | Length in bytes       | description       |
 | ----------------- |:---------------:|:---------------------:|:------------------|
 | Magic bytes       | 0x7a666678      | 4                     | Start value to identify the structure.    |
-| structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
-| structure version | uint8           | 1                     | The structure version. |
+| Structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version | uint8           | 1                     | The structure version. |
 | ChunkMap (HashMap)| \<uint64,uint64\> | no of chunks * 2 * 8  | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate offset (of the appropriate segment). |
+
+## Virtual object layer maps
+
+### Version 1
+
+#### Layer N
+
+| Name                | Type            | Length in bytes       | description       |
+| ------------------- |:---------------:|:---------------------:|:------------------|
+| Magic bytes         | 0x7a666632      | 4                     | Start value to identify the structure. |
+| Structure length    | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version   | uint8           | 1                     | The structure version. |
+| OffsetMap (BTreeMap)| \<uint64,uint64\> | no of offsets * 2 * 8  | Sorted (by data offsets) HashMap. Key is the original data offset, value is the appropriate offset of layer (N-1) map. |
+
+#### Layer 1
+
+| Name                | Type            | Length in bytes       | description       |
+| ------------------- |:---------------:|:---------------------:|:------------------|
+| Magic bytes         | 0x7a666631      | 4                     | Start value to identify the structure.    |
+| Structure length    | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version   | uint8           | 1                     | The structure version. |
+| OffsetMap (BTreeMap)| \<uint64,uint64\> | no of offsets * 2 * 8  | Sorted (by data offsets) HashMap. Key is the original data offset, value is the appropriate offset of the information structure. |
+
+## Virtual object mapping information
+
+| Name               | Type            | Length in bytes       | description       |
+| ------------------ |:---------------:|:---------------------:|:------------------|
+| Magic bytes        | 0x7a666676      | 4                     | Start value to identify the structure.    |
+| Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version  | uint8           | 1                     | The structure version. |
+| Object number      | uint64          | 8                     | The number of the affected object.
+| Start chunk number | uint64          | 8                     | The number of the first affected chunk.
+| Chunk offset       | uint64          | 8                     | The appropriate offset where you should start to read inside of the chunk. |
+| Length             | uint64          | 8                     | The length of this part. 
