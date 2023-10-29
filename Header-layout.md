@@ -404,29 +404,35 @@ These predefined key-values should not be deviated from to ensure a certain stan
 | Structure version | uint8           | 1                     | The structure version. |
 | ChunkMap (HashMap)| \<uint64,uint64\> | no of chunks * 2 * 8  | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate offset (of the appropriate segment). |
 
-## Virtual object layer maps
+## Virtual object layer
 
 ### Version 1
 
-#### Layer N
+#### unencrypted variant
 
 | Name                | Type            | Length in bytes       | description       |
 | ------------------- |:---------------:|:---------------------:|:------------------|
-| Magic bytes         | 0x7a666632      | 4                     | Start value to identify the structure. |
+| Magic bytes         | 0x7a666631      | 4                     | Start value to identify the structure. |
 | Structure length    | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
 | Structure version   | uint8           | 1                     | The structure version. |
-| OffsetMap (BTreeMap)| \<uint64,uint64\> | no of offsets * 2 * 8  | Sorted (by data offsets) HashMap. Key is the original data offset, value is the appropriate offset of layer (N-1) map. |
+| Depth (N)           | uint8           | 1                     | The layer depth. The maximum depth is 256. |
+| OffsetMap (BTreeMap)| \<uint64,uint64\> | no of offsets * 2 * 8  | Sorted (by data offsets) HashMap. Key is the original data offset, value is the appropriate offset of layer (N-1) map. If N=0, the appropriate value is the offset of the information structure. |
 
-#### Layer 1
+#### encrypted variant
 
 | Name                | Type            | Length in bytes       | description       |
 | ------------------- |:---------------:|:---------------------:|:------------------|
-| Magic bytes         | 0x7a666631      | 4                     | Start value to identify the structure.    |
+| Magic bytes         | 0x7a666631      | 4                     | Start value to identify the structure. |
 | Structure length    | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
 | Structure version   | uint8           | 1                     | The structure version. |
-| OffsetMap (BTreeMap)| \<uint64,uint64\> | no of offsets * 2 * 8  | Sorted (by data offsets) HashMap. Key is the original data offset, value is the appropriate offset of the information structure. |
+| Encrypted Blob      | bytes           | variable              | Encrypted data blob. |
 
-## Virtual object mapping information
+
+## Virtual mapping information
+
+### Version 1
+
+#### unencrypted variant
 
 | Name               | Type            | Length in bytes       | description       |
 | ------------------ |:---------------:|:---------------------:|:------------------|
@@ -437,3 +443,12 @@ These predefined key-values should not be deviated from to ensure a certain stan
 | Start chunk number | uint64          | 8                     | The number of the first affected chunk.
 | Chunk offset       | uint64          | 8                     | The appropriate offset where you should start to read inside of the chunk. |
 | Length             | uint64          | 8                     | The length of this part. 
+
+#### encrypted variant
+
+| Name               | Type            | Length in bytes       | description       |
+| ------------------ |:---------------:|:---------------------:|:------------------|
+| Magic bytes        | 0x7a666676      | 4                     | Start value to identify the structure.    |
+| Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version  | uint8           | 1                     | The structure version. |
+| Encrypted Blob     | bytes          | variable               | Encrypted data blob. |
