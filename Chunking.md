@@ -1,0 +1,8 @@
+As described in the Zff-layout section, the dumped data will be stored in chunks.  
+Each chunk consists of a chunk header and the data section.  
+A segment stores multiple chunks (depending on the segment size), one after the other.  
+The data can be stored compressed and uncompressed and afterwards optionally encrypted. This will be calculated for each chunk separatly. The following flowchart shows the process of choice:  
+
+![Chunking Flowchart](https://github.com/ph0llux/zff/blob/gh-pages/images/chunking_v2.jpg)
+
+These are then simply written one after the other. That means: X bytes are read and chunked - then the next X bytes are read, chunked again and appended to the previous chunk - and so on.  
