@@ -110,7 +110,9 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | Object number                                      | uint64           | 8                         | The appropriate object number |
 | Creation timestamp                                 | uint64           | 8                         | Contains the UNIX timestamp of the start of the creation of this object.
 | Passive objects                                    | uint64 Array     | number of files * 8       | Contains all objects which are affected by this virtual object.
+| Length of data                                     | uint64           | 8                         | The length of the original data, in bytes. |
 | LayerN Map (BTreeMap)								 | \<uint64, uint64\>| number of offsets * 2 * 8 | Contains all layer N maps (sorted by data offsets). |
+| LayerN Segment Map (BTreeMap)						 | \<uint64, uint64\>| number of offsets * 2 * 8 | Contains the segment numbers of the appropriate layer N maps (sorted by data offsets). |
 
 ### encrypted variant
 

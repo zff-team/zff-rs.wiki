@@ -366,7 +366,6 @@ These predefined key-values should not be deviated from to ensure a certain stan
 | 00000000   | No flag is set              |
 | 00000001   | encryption flag is set      |
 | 00000010   | hash value signature flag is set |
-| 00000100   | object is marked as passive |
 
 ## Chunk header
 
@@ -417,6 +416,7 @@ These predefined key-values should not be deviated from to ensure a certain stan
 | Structure version   | uint8           | 1                     | The structure version. |
 | Depth (N)           | uint8           | 1                     | The layer depth. The maximum depth is 256. |
 | OffsetMap (BTreeMap)| \<uint64,uint64\> | no of offsets * 2 * 8  | Sorted (by data offsets) HashMap. Key is the original data offset, value is the appropriate offset of layer (N-1) map. If N=0, the appropriate value is the offset of the information structure. |
+| LayerN Segment Map (BTreeMap)						 | \<uint64, uint64\>| no of offsets * 2 * 8 | Contains the segment numbers of the appropriate offsets (sorted by data offsets). Key is the data offset, value the segment number. |
 
 #### encrypted variant
 
