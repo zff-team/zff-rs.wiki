@@ -207,8 +207,8 @@ But you are not obliged to specify an "examiner name". Then the hashmap is corre
 |   "ev"     | The evidence number/id.|
 |   "ex"     | The examiner name.     |
 |   "no"     | If you want to store some additional notes. |
-
-![Description header version 2](/images/header_layout/zff_v2_description_header_layout.png)
+|   "tn"     | The name of the appropriate extraction tool. E.g. "zffacquire" |
+|   "tv"     | The version of the appropriate extraction tool. E.g. "1.0.1-beta.1" |
 
 ## Hash header
 
@@ -305,7 +305,7 @@ These predefined key-values should not be deviated from to ensure a certain stan
 | gid              | The group id of the file.                               | Unix         |
 | dwFileAttributes | The value of the dwFileAttributes field.                | Windows      |
 | \<Apple MdItem\> | Could represent any MdItem entry of a file on an Apple file system. However, there are too many to list them all here now. Have a look at the [Apple documentation](https://developer.apple.com/documentation/coreservices/file_metadata/mditem). | MacOS |
-
+| ua               | "ua" stands for "unaccessable file". E.g. if you don't have enough permissions to read the content of a file, but can read the appropriate metadata (e.g. uid, gid, ...) then you should set use this key. The appropriate value is a empty String or a String which contains the path of the file which could not be read. | All |
 
 ### File type flags
 
