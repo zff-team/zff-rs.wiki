@@ -306,6 +306,26 @@ These predefined key-values should not be deviated from to ensure a certain stan
 | dwFileAttributes | The value of the dwFileAttributes field.                | Windows      |
 | \<Apple MdItem\> | Could represent any MdItem entry of a file on an Apple file system. However, there are too many to list them all here now. Have a look at the [Apple documentation](https://developer.apple.com/documentation/coreservices/file_metadata/mditem). | MacOS |
 | ua               | "ua" stands for "unaccessable file". E.g. if you don't have enough permissions to read the content of a file, but can read the appropriate metadata (e.g. uid, gid, ...) then you should set use this key. The appropriate value is a empty String or a String which contains the path of the file which could not be read. | All |
+| Posix ACLs       | See [Posix ACL](#posix-acl) for additional information how to store those. | Unix |
+
+#### Posix ACL
+
+Posix ACL are stored similarly to the beginning of the output of the "getfacl" command -
+the Qualifier is the Key and the permissions the appropriate value. The key is preceded by an "acl"
+so that it is obvious that it is an acl.  
+The following examples show you how ACLs are stored:
+| Key                  | example value |
+| -------------------- | ----- |
+| acl:user:ph0llux     | "r--" |
+| acl:mask             | "rwx" | 
+| acl:group:projects   | "r--" |
+
+With Default ACL, only a "d" is placed before the actual ACL:
+
+| Key                 | example value  |
+| ------------------- | ------ |
+| acl::d:user:ph0llux | "r--"  |
+
 
 ### File type flags
 
