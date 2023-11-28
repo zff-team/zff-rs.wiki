@@ -337,8 +337,9 @@ To avoid different types in zff, **all __values__ have to be stored as base64 st
 
 | Key                  | example value | 
 | -------------------- | ----- |
-| com.apple.metadata:kMDItemWhereFroms |  |
-| acl:mask             | |
+| com.apple.metadata:kMDItemWhereFroms | YnBsaXN0MDCiAQJfEIFodHRwczovL3Vuc3BsYXNoLmNvbS9waG90b3MvWWlYc2p3SktYbW8vZG93bmxvYWQ/aXhpZD1NM3d4TWpBM2ZEQjhNWHh6WldGeVkyaDhNVEo4ZkdGdWFXMWxmR1Z1ZkRCOGZIeDhNVGN3TVRFME9UWTVOSHd3JmZvcmNlPXRydWVfECNodHRwczovL3Vuc3BsYXNoLmNvbS9zL3Bob3Rvcy9hbmltZQgLjwAAAAAAAAEBAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAC1 |
+| com.apple.metadata:kMDItemDownloadedDate | YnBsaXN0MDChATNBxYrzSqF0cQgKAAAAAAAAAQEAAAAAAAAAAgAAAAAAAAAAAAAAAAAAABM= |
+| com.apple.quarantine | MDA4Mzs2NTY1YWYxNTtTYWZhcmk7MTBCNERFMUUtQzFBQi00QTVELUI2QzUtOEY4M0Y4QTkzOENF |
 
 ### File type flags
 
