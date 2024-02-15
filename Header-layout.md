@@ -306,8 +306,8 @@ These predefined key-values should not be deviated from to ensure a certain stan
 | gid              | uint64   | The group id of the file.                               | Unix         |
 | dwFileAttributes | uint32   | The value of the dwFileAttributes field.                | Windows      |
 | \<Apple kMdItem\>| bytes    | See [Apple filesystem metadata](#apple-filesystem-metadata) for additional information and have a look at the [Apple documentation](https://developer.apple.com/documentation/coreservices/file_metadata/mditem). | MacOS |
-| ua               | String   | "ua" stands for "unaccessable file". E.g. if you don't have enough permissions to read the content of a file, but can read the appropriate metadata (e.g. uid, gid, ...) then you should set use this key. The appropriate value is a empty String or a String which contains the path of the file which could not be read. | All |
-| Posix ACLs       | uint64   | See [Posix ACL](#posix-acl) for additional information how to store those. | Unix |
+| ua               | String   | "ua" stands for "unaccessable file". E.g. if you don't have enough permissions to read the content of a file, but can read the appropriate metadata (e.g. uid, gid, ...) then you should set use this key. The appropriate value is an empty String or a String which contains the path of the file which could not be read. | All |
+| Posix ACLs       | uint32   | See [Posix ACL](#posix-acl) for additional information how to store those. | Unix |
 
 #### Posix ACL
 
@@ -426,6 +426,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | 0x00001000 | This flag is set, if the chunk is a duplication of another chunk. In this case, the chunk data contains 8 bytes (of the appropriate chunk number). If both, the 'same byte flag' and this flag could be set, the 'same byte' flag is set.
 | 0x00010000 | This flag is set, if the CRC32 is encrypted.
 | 0x00100000 | This flag is set, if the appropriate file is empty. This ensures that every (zff) file contains at least one chunk. In this case, CRC32 is zero, size is zero and no other flag is set.|
+| 0x01000000 | This flag is set, if the chunk is a virtual chunk. Such chunks are used e.g. for padding in virtual objects. The data of such chunks are not part of any physical nor logical object. |
 
 ## Chunk Map
 
@@ -438,7 +439,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Structure version | uint8           | 1                     | The structure version. |
 | ChunkMap (HashMap)| \<uint64,uint64\> | no of chunks * 2 * 8  | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate offset (of the appropriate segment). |
 
-## Virtual object layer
+## Virtual object map
 
 ### Version 1
 
@@ -449,9 +450,8 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Magic bytes         | 0x7a666631      | 4                     | Start value to identify the structure. |
 | Structure length    | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
 | Structure version   | uint8           | 1                     | The structure version. |
-| Depth (N)           | uint8           | 1                     | The layer depth. The maximum depth is 256. |
-| OffsetMap (BTreeMap)| \<uint64,uint64\> | no of offsets * 2 * 8  | Sorted (by data offsets) HashMap. Key is the original data offset, value is the appropriate offset of layer (N-1) map. If N=0, the appropriate value is the offset of the information structure. |
-| LayerN Segment Map (BTreeMap)						 | \<uint64, uint64\>| no of offsets * 2 * 8 | Contains the segment numbers of the appropriate offsets (sorted by data offsets). Key is the data offset, value the segment number. |
+| Number of offsetmaps| uint64          | 8                     | The number of offsetmaps (sorted). |
+| OffsetMap(s)(BTreeMap)| \<uint64,(uint64, uint64)\> | no of offsets * 3 * 8  | Sorted (by data offsets) HashMaps (=BTreeMap). Key is the original data offset, value is a tuple of the appropriate (Segment number, offset number) of the appropriate VMI. |
 
 #### encrypted variant
 
@@ -463,7 +463,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Encrypted Blob      | bytes           | variable              | Encrypted data blob. |
 
 
-## Virtual mapping information
+## Virtual mapping information (VMI)
 
 ### Version 1
 
@@ -474,10 +474,10 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Magic bytes        | 0x7a666676      | 4                     | Start value to identify the structure.    |
 | Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
 | Structure version  | uint8           | 1                     | The structure version. |
-| Object number      | uint64          | 8                     | The number of the affected object.
+| object number      | uint64          | 8                     | The number of the affected object of the chunk. This is necessary for encrypted chunks. |
 | Start chunk number | uint64          | 8                     | The number of the first affected chunk.
 | Chunk offset       | uint64          | 8                     | The appropriate offset where you should start to read inside of the chunk. |
-| Length             | uint64          | 8                     | The length of this part. 
+| Length             | uint64          | 8                     | The length of this part. The length can be greater than the appropriate size of the chunk and overlaps to the next chunk(s). |
 
 #### encrypted variant
 

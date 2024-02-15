@@ -24,9 +24,9 @@ The main footer contains several informations about the zff container and is the
 | Footer length       	 | uint64          | 8                           |          			   | The length of the footer in bytes, beginning with the number of magic bytes. |
 | Footer version      	 | uint8           | 1                           |          			   | The footer version.                                                          |
 | Number of segments  	 | uint64          | 8                           |          			   | The number of segments in this zff container.                                |
-| ObjectHeader (BTreeMap) | \<uint64,uint64\> | \<Number of headers\> * 2 * 8 |		    			   | Sorted Hashmap of the object-number and the segment number where the appropriate object header could be found. |
-| ObjectFooter (BTreeMap) | \<uint64,uint64\> | \<Number of headers\> * 2 * 8 |		    			   | Sorted Hashmap of the object-number and the segment number where the appropriate object footer could be found. |
-| ChunkMaps (BTreeMap)    | \<uint64,uint64\> | \<Number of Maps\> * 2 * 8    |                         | Sorted Hashmap of the ChunkMap offsets. Contains the highest Chunk number of the ChunkMap and the appropriate segment number. |
+| ObjectHeader (BTreeMap)| \<uint64,uint64\> | \<Number of headers\> * 2 * 8 |		    		   | Sorted Hashmap of the object-number and the segment number where the appropriate object header could be found. |
+| ObjectFooter (BTreeMap)| \<uint64,uint64\> | \<Number of headers\> * 2 * 8 |		    		   | Sorted Hashmap of the object-number and the segment number where the appropriate object footer could be found. |
+| ChunkMaps (BTreeMap)   | \<uint64,uint64\> | \<Number of Maps\> * 2 * 8    |                     | Sorted Hashmap of the ChunkMap offsets. Contains the highest Chunk number of the ChunkMap and the appropriate segment number. |
 | Description notes    	 | String          | variable                    | :ballot_box_with_check: | Some notes which can optionally added to the main footer / Zff image. This field uses the identifier "dn". See [how to handle fields with an identifier](https://github.com/ph0llux/zff/wiki/Encoding#how-to-handle-fields-with-an-identifier) for more details. |
 | Footer start offset  	 | uint64          | 8                           |          			   | Offset of this segment, where the footer starts.                             |
 
@@ -111,8 +111,8 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | Creation timestamp                                 | uint64           | 8                         | Contains the UNIX timestamp of the start of the creation of this object.
 | Passive objects                                    | uint64 Array     | number of files * 8       | Contains all objects which are affected by this virtual object.
 | Length of data                                     | uint64           | 8                         | The length of the original data, in bytes. |
-| LayerN Map (BTreeMap)								 | \<uint64, uint64\>| number of offsets * 2 * 8 | Contains all layer N maps (sorted by data offsets). |
-| LayerN Segment Map (BTreeMap)						 | \<uint64, uint64\>| number of offsets * 2 * 8 | Contains the segment numbers of the appropriate layer N maps (sorted by data offsets). |
+| Virtual Object Map Offset						     | uint64           | 8                         | Offset where the virtual object map can be found. |
+| Virtual Object Map Segment number  				 | uint64           | 8                         | Segment number where the virtual object map can be found. |
 
 ### encrypted variant
 
