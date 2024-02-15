@@ -21,6 +21,7 @@ The individual data types have different encodings. The following table lists th
 | float64          | 13                                                     |64 bit float: This value is stored in little endian format | 1.05 | TODO |
 | Array and Vector | 14                                                     |For an array/vector, the length - encoded as uint64 - of the array/vector (=number of elements) is again stored followed by the elements themselves. | [u8;3] -> [1, 2, 3] | 0x0300000000000000010203 |
 | bool             | 15                                                     |A boolean value. This is stored as a single byte. 0x00 for false, 0x01 for true. | true | 0x01 |
+| Tuple(A, B)      | -                                                      |A tuple of two elements. The elements are stored in the order they appear in the tuple. | (u8, u16) -> (1, 2) | 0x010000000000000002 |
 
 # how to handle fields with an identifier
 
