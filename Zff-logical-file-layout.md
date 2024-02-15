@@ -54,5 +54,5 @@ More than one chunk header \<-\> "Path to linked file" array combination may occ
 | Name                  |      Type               | Length in bytes         | description                                               |
 |-----------------------|:-----------------------:|:-----------------------:|:----------------------------------------------------------|
 | Chunk header          | Chunk header object     | Variable                | The chunk header for this special file.                   |
-| rdev-id               | uint64                  | 8                       | contains the file number to the file of the twin object   |
-| special filetype flag | uint8                   | 1                       | 0 if fifo-, 1 if char-, and 2 if it's a block-device.     | 
+| rdev-id               | uint64                  | 8                       | The device ID of the originally (special) file.           |
+| special filetype flag | uint8                   | 1                       | 0 if fifo-, 1 if char-, 2 if it's a block-device and 3 if it is a socket. | 
