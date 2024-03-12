@@ -61,6 +61,7 @@ The object footer contains all offsets for the appropriate chunks.
 | footer length               | uint64       | 8                       | The length of the footer in bytes, beginning with the number of magic bytes. |
 | footer version              | uint8        | 1                       | The footer version. |
 | object number               | uint64       | 8                       | The appropriate object number |
+| encryption flag             | uint8        | 1                       | The encryption flag. 0 if the data is not encrypted, 1 if the data is encrypted. |
 | Acquisition start timestamp | uint64       | 8                       | Contains the UNIX timestamp of the start of the acquisition. |
 | Acquisition end timestamp   | uint64       | 8                       | Contains the UNIX timestamp of the end of the acquisition. |
 | length of data              | uint64       | 8                       | The length of the image (uncompressed, unencrypted) in bytes. |
@@ -76,6 +77,7 @@ The object footer contains all offsets for the appropriate chunks.
 | footer length                                    | uint64           | 8                         | The length of the footer in bytes, beginning with the number of magic bytes. |
 | footer version                                   | uint8            | 1                         | The footer version. |
 | object number                                    | uint64           | 8                         | The appropriate object number |
+| encryption flag                                  | uint8            | 1                         | The encryption flag. 0 if the data is not encrypted, 1 if the data is encrypted. |
 | encrypted data blob                              | bytes            | variable                  | encrypted data blob, can be decrypted by the appropriate key (of the object header). |
 
 ## Logical object footer
@@ -90,6 +92,7 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | footer length                                      | uint64           | 8                         | The length of the footer in bytes, beginning with the number of magic bytes. |
 | footer version                                     | uint8            | 1                         | The footer version. |
 | object number                                      | uint64           | 8                         | The appropriate object number |
+| encryption flag                                    | uint8            | 1                         | The encryption flag. 0 if the data is not encrypted, 1 if the data is encrypted. |
 | Acquisition start timestamp					     | uint64           | 8                         | Contains the UNIX timestamp of the start of the acquisition. |
 | Acquisition end timestamp   					     | uint64           | 8                         | Contains the UNIX timestamp of the end of the acquisition. |
 | Root directory filenumbers                         | uint64 Array     | number of files * 8       | Contains an array/vector of filenumbers, which lies in the root directory of this logical container |
@@ -108,6 +111,7 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | Footer length                                      | uint64           | 8                         | The length of the footer in bytes, beginning with the number of magic bytes. |
 | Footer version                                     | uint8            | 1                         | The footer version. |
 | Object number                                      | uint64           | 8                         | The appropriate object number |
+| encryption flag                                    | uint8            | 1                         | The encryption flag. 0 if the data is not encrypted, 1 if the data is encrypted. |
 | Creation timestamp                                 | uint64           | 8                         | Contains the UNIX timestamp of the start of the creation of this object.
 | Passive objects                                    | uint64 Array     | number of files * 8       | Contains all objects which are affected by this virtual object.
 | Length of data                                     | uint64           | 8                         | The length of the original data, in bytes. |
@@ -122,6 +126,7 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | footer length                                    | uint64           | 8                         | The length of the footer in bytes, beginning with the number of magic bytes. |
 | footer version                                   | uint8            | 1                         | The footer version. |
 | object number                                    | uint64           | 8                         | The appropriate object number |
+| encryption flag                                  | uint8            | 1                         | The encryption flag. 0 if the data is not encrypted, 1 if the data is encrypted. |
 | encrypted data blob                              | bytes            | variable                  | encrypted data blob, can be decrypted by the appropriate key (of the object header). |
 
 ## File footer
