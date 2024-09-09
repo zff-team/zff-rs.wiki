@@ -402,21 +402,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | 00000001   | encryption flag is set      |
 | 00000010   | hash value signature flag is set |
 
-## Chunk header
-
-### Version 2:
-
-| Name              | Type       | Length in bytes | optional                | description    |
-| ----------------- |:----------:|:---------------:|:-----------------------:|:------ |
-| Magic bytes       | 0x7A666643 | 4                  |                         | Start value to identify the header.  |
-| Header length     | uint64     | 8                  |                         | The length of the header in bytes, beginning with the number of magic bytes. |
-| Header version    | uint8      | 1                  |                         | The header version. |
-| chunk number      | uint64     | 8                  |                         | The number of the current chunk. The first chunk number is 1.   |
-| chunk size        | uint64     | 8                  |                         | The size of this chunk. |
-| flags             | uint8      | 1                  |                         | See [ChunkHeader flags](#chunk-header-flags) for further information.  |
-| CRC32             | uint32     | 4 (if unencrypted) |                         | A CRC32 to check the integrity of this chunk. Note: To check the authenticity or the integrity of the image, you should use the ed25519 signature or the hash value(s). This CRC32 is only to identify copy errors or similar issues. The CRC32 value is automatically be encrypted, if the parent object defines an encryption. |
-
-### Chunk header flags
+### Chunk flags
 
 | flag       | value                                                                                                                   |
 | ---------- |:-----------------------------------------------------------------------------------------------------------------------:|
@@ -428,7 +414,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | 0x00100000 | This flag is set, if the appropriate file is empty. This ensures that every (zff) file contains at least one chunk. In this case, CRC32 is zero, size is zero and no other flag is set.|
 | 0x01000000 | This flag is set, if the chunk is a virtual chunk. Such chunks are used e.g. for padding in virtual objects. The data of such chunks are not part of any physical nor logical object. |
 
-## Chunk Map
+## Chunk Offset Map
 
 ### Version 1
 
@@ -438,6 +424,62 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
 | Structure version | uint8           | 1                     | The structure version. |
 | ChunkMap (HashMap)| \<uint64,uint64\> | no of chunks * 2 * 8  | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate offset (of the appropriate segment). |
+
+## Chunk Size Map
+
+### Version 1
+
+| Name              | Type            | Length in bytes       | description       |
+| ----------------- |:---------------:|:---------------------:|:------------------|
+| Magic bytes       | 0x7a666679      | 4                     | Start value to identify the structure.    |
+| Structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version | uint8           | 1                     | The structure version. |
+| ChunkMap (HashMap)| \<uint64,uint64\> | no of chunks * 2 * 8  | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate chunk size. |
+
+## Chunk Flag Map
+
+### Version 1
+
+| Name              | Type            | Length in bytes       | description       |
+| ----------------- |:---------------:|:---------------------:|:------------------|
+| Magic bytes       | 0x7a66667a      | 4                     | Start value to identify the structure.    |
+| Structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version | uint8           | 1                     | The structure version. |
+| ChunkMap (HashMap)| \<uint64,u8\> | no of chunks * (8 + 1)  | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate chunk flag. |
+
+## Chunk CRC Map
+
+### Version 1
+
+| Name              | Type            | Length in bytes       | description       |
+| ----------------- |:---------------:|:---------------------:|:------------------|
+| Magic bytes       | 0x7a666669      | 4                     | Start value to identify the structure.    |
+| Structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version | uint8           | 1                     | The structure version. |
+| ChunkMap (HashMap)| \<uint64,Bytes\> | no of chunks * 2 * CRC-Size (4 in unencrypted form)  | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate CRC32 value. |
+
+## Chunk Samebytes Map
+
+### Version 1
+
+| Name              | Type            | Length in bytes       | description       |
+| ----------------- |:---------------:|:---------------------:|:------------------|
+| Magic bytes       | 0x7a666653      | 4                     | Start value to identify the structure.    |
+| Structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version | uint8           | 1                     | The structure version. |
+| ChunkMap (HashMap)| \<uint64,uint8\> | no of chunks * 2 * 1 | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate samebyte value. |
+
+## Chunk Deduplication Map
+
+### Version 1
+
+| Name              | Type            | Length in bytes       | description       |
+| ----------------- |:---------------:|:---------------------:|:------------------|
+| Magic bytes       | 0x7a666644      | 4                     | Start value to identify the structure.    |
+| Structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version | uint8           | 1                     | The structure version. |
+| ChunkMap (HashMap)| \<uint64,uint64\> | no of chunks * 2 *   | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate duplicated chunk number. |
+
 
 ## Virtual object map
 

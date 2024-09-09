@@ -18,17 +18,22 @@ The main footer contains several informations about the zff container and is the
 
 ### Version 2
 
-| Name                	 | Type            | Length in bytes             | optional 			   | description                                                                  |
-| ---------------------- |:---------------:|:---------------------------:|:-----------------------:|:---------------------------------------------------------------------------- |
-| Magic bytes         	 | 0x7A66664D      | 4                           |         			 	   | Start value to identify the footer.                                          |
-| Footer length       	 | uint64          | 8                           |          			   | The length of the footer in bytes, beginning with the number of magic bytes. |
-| Footer version      	 | uint8           | 1                           |          			   | The footer version.                                                          |
-| Number of segments  	 | uint64          | 8                           |          			   | The number of segments in this zff container.                                |
-| ObjectHeader (BTreeMap)| \<uint64,uint64\> | \<Number of headers\> * 2 * 8 |		    		   | Sorted Hashmap of the object-number and the segment number where the appropriate object header could be found. |
-| ObjectFooter (BTreeMap)| \<uint64,uint64\> | \<Number of headers\> * 2 * 8 |		    		   | Sorted Hashmap of the object-number and the segment number where the appropriate object footer could be found. |
-| ChunkMaps (BTreeMap)   | \<uint64,uint64\> | \<Number of Maps\> * 2 * 8    |                     | Sorted Hashmap of the ChunkMap offsets. Contains the highest Chunk number of the ChunkMap and the appropriate segment number. |
-| Description notes    	 | String          | variable                    | :ballot_box_with_check: | Some notes which can optionally added to the main footer / Zff image. This field uses the identifier "dn". See [how to handle fields with an identifier](https://github.com/ph0llux/zff/wiki/Encoding#how-to-handle-fields-with-an-identifier) for more details. |
-| Footer start offset  	 | uint64          | 8                           |          			   | Offset of this segment, where the footer starts.                             |
+| Name                	         | Type              | Length in bytes               | optional 			   | description                                                                  |
+| -------------------------------|:-----------------:|:-----------------------------:|:-----------------------:|:---------------------------------------------------------------------------- |
+| Magic bytes         	         | 0x7A66664D        | 4                             |         			 	   | Start value to identify the footer.                                          |
+| Footer length       	         | uint64            | 8                             |          			   | The length of the footer in bytes, beginning with the number of magic bytes. |
+| Footer version      	         | uint8             | 1                             |          			   | The footer version.                                                          |
+| Number of segments  	         | uint64            | 8                             |          			   | The number of segments in this zff container.                                |
+| ObjectHeader (BTreeMap)        | \<uint64,uint64\> | \<Number of headers\> * 2 * 8 |		    		       | Sorted Hashmap of the object-number and the segment number where the appropriate object header could be found. |
+| ObjectFooter (BTreeMap)        | \<uint64,uint64\> | \<Number of headers\> * 2 * 8 |		    		       | Sorted Hashmap of the object-number and the segment number where the appropriate object footer could be found. |
+| Chunk offset maps (BTreeMap)   | \<uint64,uint64\> | \<Number of Maps\> * 2 * 8    |                         | Sorted Hashmap of the chunk offset map offsets. Contains the highest Chunk number of the chunk offset map and the appropriate segment number. |
+| Chunk size maps (BTreeMap)     | \<uint64,uint64\> | \<Number of Maps\> * 2 * 8    |                         | Sorted Hashmap of the chunk size map offsets. Contains the highest Chunk number of the chunk size map and the appropriate segment number. |
+| Chunk flags maps (BTreeMap)    | \<uint64,uint64\>  | \<Number of Maps\> * 2 * 8     |                         | Sorted Hashmap of the chunk flags map offsets. Contains the highest Chunk number of the chunk flags map and the appropriate segment number. |
+| Chunk CRC maps (BTreeMap)      | \<uint64,uint64\>  | \<Number of Maps\> * 8 * 2  |                         | Sorted Hashmap of the chunk CRC map offsets. Contains the highest Chunk number of the chunk crc map and the appropriate segment number. |
+| Chunk CRC maps (BTreeMap)      | \<uint64,uint64\>  | \<Number of Maps\> * 8 * 2  |                         | Sorted Hashmap of the samebytes map offsets. Contains the highest Chunk number of the samebytes map and the appropriate segment number. |
+| Chunk CRC maps (BTreeMap)      | \<uint64,uint64\>  | \<Number of Maps\> * 8 * 2  |                         | Sorted Hashmap of the duplicated chunks map offsets. Contains the highest Chunk number of the duplicated chunks map and the appropriate segment number. |
+| Description notes    	         | String            | variable                      | :ballot_box_with_check: | Some notes which can optionally added to the main footer / Zff image. This field uses the identifier "dn". See [how to handle fields with an identifier](https://github.com/ph0llux/zff/wiki/Encoding#how-to-handle-fields-with-an-identifier) for more details. |
+| Footer start offset  	         | uint64            | 8                             |          			   | Offset of this segment, where the footer starts.                             |
 
 ## Segment footer
 
@@ -36,17 +41,22 @@ The segment footer contains all offsets for the appropriate chunks, object heade
 
 ### Version 3
 
-| Name              			 | Type             | Length in bytes             | description |
-|--------------------------------|:----------------:|:---------------------------:|:------------|
-| Magic bytes       			 | 0x7A666646       | 4                           | Start value to identify the footer. |
-| footer length     			 | uint64           | 8                           | The length of the footer in bytes, beginning with the number of magic bytes. |
-| footer version    			 | uint8            | 1                       	  | The footer version. |
-| length of segment 			 | uint64           | 8                           | The length of the segment in bytes (including the length of the segment header, main header and main footer). |
-| ObjectHeader offsets (BTreeMap) | \<uint64,uint64\>  | \<Number of headers\> * 2 * 8 | Sorted Hashmap of the object-number and the offset where the appropriate object header could be found. |
-| ObjectFooter offsets (BTreeMap) | \<uint64,uint64\>  | \<Number of footers\> * 2 * 8 | Sorted Hashmap of the object-number and the offset number where the appropriate object footer could be found. |
-| ChunkMapTable	(BTreeMap)  	 | \<uint64, uint64\> | \<Number of offsets\> * 8     | Sorted (by chunk numbers) Hashmap of the ChunkMap offsets. Contains the highest Chunk number of the ChunkMap and the appropriate offset of the table.|
-| First chunk number in segment  | uint64           | 8                           | Represents the first chunk number which this segment contains. |
-| footer offset     			 | uint64           | 8                           | The offset where the segment footer starts. |
+| Name              			   | Type               | Length in bytes             | description |
+|----------------------------------|:------------------:|:---------------------------:|:------------|
+| Magic bytes       			   | 0x7A666646         | 4                           | Start value to identify the footer. |
+| footer length     			   | uint64             | 8                           | The length of the footer in bytes, beginning with the number of magic bytes. |
+| footer version    			   | uint8              | 1                       	  | The footer version. |
+| length of segment 			   | uint64             | 8                           | The length of the segment in bytes (including the length of the segment header, main header and main footer). |
+| ObjectHeader offsets (BTreeMap)  | \<uint64,uint64\>  | \<Number of headers\> * 2 * 8 | Sorted Hashmap of the object-number and the offset where the appropriate object header could be found. |
+| ObjectFooter offsets (BTreeMap)  | \<uint64,uint64\>  | \<Number of footers\> * 2 * 8 | Sorted Hashmap of the object-number and the offset number where the appropriate object footer could be found. |
+| chunk offset map	(BTreeMap)     | \<uint64, uint64\> | \<Number of offsets\> * 8     | Sorted (by chunk numbers) Hashmap of the chunk offset maps offsets. Contains the highest Chunk number of the chunk offset map and the appropriate offset of the table.|
+| chunk size map	(BTreeMap)     | \<uint64, uint64\> | \<Number of offsets\> * 8     | Sorted (by chunk numbers) Hashmap of the chunk size maps offsets. Contains the highest Chunk number of the chunk size map and the appropriate offset of the table.|
+| chunk flags map	(BTreeMap)     | \<uint64, uint64\> | \<Number of offsets\> * 8     | Sorted (by chunk numbers) Hashmap of the chunk flags maps offsets. Contains the highest Chunk number of the chunk flags map and the appropriate offset of the table.|
+| chunk crc map	(BTreeMap)         | \<uint64, uint64\> | \<Number of offsets\> * 8     | Sorted (by chunk numbers) Hashmap of the chunk crc maps offsets. Contains the highest Chunk number of the chunk crc map and the appropriate offset of the table.|
+| chunk samebytes map	(BTreeMap) | \<uint64, uint64\> | \<Number of offsets\> * 8     | Sorted (by chunk numbers) Hashmap of the samebytes maps offsets. Contains the highest Chunk number of the samebytes map and the appropriate offset of the table.|
+| chunk dedup map	(BTreeMap)     | \<uint64, uint64\> | \<Number of offsets\> * 8     | Sorted (by chunk numbers) Hashmap of the duplicated chunks maps offsets. Contains the highest Chunk number of the deduplication chunk map and the appropriate offset of the table.|
+| First chunk number in segment    | uint64             | 8                           | Represents the first chunk number which this segment contains. |
+| footer offset     			   | uint64             | 8                           | The offset where the segment footer starts. |
 
 
 ## Physical object footer
