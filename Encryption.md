@@ -24,9 +24,14 @@ Every nonce is encoded in little endian format.
 | data | calculated nonce |
 |------|------------------|
 | chunk data | The appropriate chunk number as bytes (64bit value) padded with zeros (to fullfill the 96 bits), in little endian format. E.g. the chunk number is 1454, the appropriate nonce is 1010111000000101000...(filled with zeros to fullfill the 96 bits) |
-| crc32 of chunk header | The appropriate chunk number as bytes (64bit value) padded with zeros (to fullfill the 96 bits) in little endian format, except the last bit, which is a 1. |
 | Ed25519 signature of chunk header | The appropriate chunk number as bytes (64bit value) padded with zeros (to fullfill the 96 bits) in little endian format, except the second to last bit, which is a 1. |
 | File header | The appropriate file number as bytes (64bit value), padded with zeros (to fullfill the 96 bits) , except the third to last bit, which is a 1. |
 | File footer | The appropriate file number as bytes (64bit value), padded with zeros (to fullfill the 96 bits) , except the fourth to last bit, which is a 1. |
 | Object header | The appropriate object number as bytes (64bit value), padded with zeros (to fullfill the 96 bits) , except the fifth to last bit, which is a 1. |
 | Object footer | The appropriate object number as bytes (64bit value), padded with zeros (to fullfill the 96 bits) , except the sixth to last bit, which is a 1. |
+| chunk offset map | The appropriate object number as bytes (64bit value), padded with 0x00000001. |
+| chunk size map | The appropriate object number as bytes (64bit value), padded with 0x00000011. |
+| chunk flag map | The appropriate object number as bytes (64bit value), padded with 0x00000111. |
+| chunk xxhash map | The appropriate object number as bytes (64bit value), padded with 0x00001111. |
+| chunk same bytes map | The appropriate object number as bytes (64bit value), padded with 0x00011111. |
+| chunk deduplication map | The appropriate object number as bytes (64bit value), padded with 0x00111111. |
