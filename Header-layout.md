@@ -39,7 +39,7 @@ the header version and all other content. A good example for this is the [compre
 ### Version 3: 
 
 The Main header was removed in Zff version 3 and replaced through the [Segment header](#segment-header) (in version 3).
-Note that the [Segment header](#segment-header) version 3 now is identified through the same magic bytes, which identifies the old Main header (for Zff version 1 and version 2).
+Note that the [Segment header](#segment-header) version 3 now is identified through the same magic bytes, which also identifies the old Main header (for Zff version 1 and version 2).
 
 ## Segment header
 
@@ -386,7 +386,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Encryption header  | object     | variable        | 
 | Encrypted data     | bytes      | variable        |
 
-### Object type
+### Object Type
 
 | flag value | description       |
 | ---------- |:-----------------:|
@@ -394,7 +394,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | 1          | logical container |
 | 2          | virtual object    |
 
-### Object flags
+### Object Flags
 
 | flag value | description                 |
 | ---------- |:---------------------------:|
@@ -402,7 +402,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | 00000001   | encryption flag is set      |
 | 00000010   | hash value signature flag is set |
 
-### Chunk flags
+### Chunk Flags
 
 | flag       | value                                                                                                                   |
 | ---------- |:-----------------------------------------------------------------------------------------------------------------------:|
@@ -410,11 +410,11 @@ To avoid different types in zff, the value is always stored as a byte array.
 | 0x00000010 | The flag is set to 1 if the data in this chunk was compressed.                                                          |
 | 0x00000100 | This flag can be set if the chunked data consists of the same byte (e.g. if all data within this chunk is 00, or FF). The chunk itself then contains exactly this one byte and also has a length of only one byte. The original size of the chunked data has to be exactly the target chunk size. This can increase the read or write speed under certain circumstances. |                                                        |
 | 0x00001000 | This flag is set, if the chunk is a duplication of another chunk. In this case, the chunk data contains 8 bytes (of the appropriate chunk number). If both, the 'same byte flag' and this flag could be set, the 'same byte' flag is set.
-| 0x00010000 | This flag is set, if the xxhash is encrypted.
+| 0x00010000 | This flag is set, if the chunk data are encrypted.
 | 0x00100000 | This flag is set, if the appropriate file is empty. This ensures that every (zff) file contains at least one chunk. In this case, xxhash is zero, size is zero and no other flag is set.|
 | 0x01000000 | This flag is set, if the chunk is a virtual chunk. Such chunks are used e.g. for padding in virtual objects. The data of such chunks are not part of any physical nor logical object. |
 
-### Chunk Offset Map
+### Chunk Header Map
 
 #### Version 1
 
@@ -424,43 +424,22 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
 | Structure version | uint8           | 1                     | The structure version. |
 | Object number     | uint64          | 8                     | The number of the appropriate object for this map |
-| ChunkMap (HashMap)| \<uint64,uint64\> | no of chunks * 2 * 8  | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate offset (of the appropriate segment). |
+| ChunkMap (HashMap)| \<uint64,sizeof(ChunkHeader)\> | no of chunks * 2 * 8  | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate offset (of the appropriate segment). |
 
-### Chunk Size Map
+### Chunk Header
 
-#### Version 1
-
-| Name              | Type            | Length in bytes       | description       |
-| ----------------- |:---------------:|:---------------------:|:------------------|
-| Magic bytes       | 0x7a666679      | 4                     | Start value to identify the structure.    |
-| Structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
-| Structure version | uint8           | 1                     | The structure version. |
-| Object number     | uint64          | 8                     | The number of the appropriate object for this map |
-| ChunkMap (HashMap)| \<uint64,uint64\> | no of chunks * 2 * 8  | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate chunk size. |
-
-### Chunk Flag Map
-
-#### Version 1
+#### Version 2
 
 | Name              | Type            | Length in bytes       | description       |
 | ----------------- |:---------------:|:---------------------:|:------------------|
-| Magic bytes       | 0x7a66667a      | 4                     | Start value to identify the structure.    |
-| Structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
-| Structure version | uint8           | 1                     | The structure version. |
-| Object number     | uint64          | 8                     | The number of the appropriate object for this map |
-| ChunkMap (HashMap)| \<uint64,u8\> | no of chunks * (8 + 1)  | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate chunk flag. |
+| Magic bytes       | 0x7a666643      | 4                     | Start value to identify the header.    |
+| Header length     | uint64          | 8                     | The length of the header in bytes, beginning with the number of magic bytes.    |
+| Header version    | uint8           | 1                     | The heaeder version. |
+| Offset            | uint64          | 8                     | The offset of the appropriate segment, where the chunk data can be found. |
+| Size              | uint64          | 8                     | The chunk size. |
+| Flags             | uint8           | 1                     | The flags of the appropriate chunk. |
+| IntegrityHash     | uint64          | 8                     | The xxhash of the chunk data. |
 
-### Chunk xxhash Map
-
-#### Version 1
-
-| Name              | Type            | Length in bytes       | description       |
-| ----------------- |:---------------:|:---------------------:|:------------------|
-| Magic bytes       | 0x7a666669      | 4                     | Start value to identify the structure.    |
-| Structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
-| Structure version | uint8           | 1                     | The structure version. |
-| Object number     | uint64          | 8                     | The number of the appropriate object for this map |
-| ChunkMap (HashMap)| \<uint64,uint64\> | no of chunks * 2 * 8  | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate xxhash value, with an encryption identifier. If the xxhash is stored in unencrypted form, there will be a 0 stored as single byte, followed by the appropriate xxhash value. If the xxhash value is encrypted, the first byte is a 1, followed by the encrypted bytes. |
 
 ### Chunk Samebytes Map
 
@@ -500,7 +479,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 
 ### Version 1
 
-#### unencrypted variant
+#### Unencrypted variant
 
 | Name                | Type            | Length in bytes       | description       |
 | ------------------- |:---------------:|:---------------------:|:------------------|
@@ -510,7 +489,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Number of offsetmaps| uint64          | 8                     | The number of offsetmaps (sorted). |
 | OffsetMap(s)(BTreeMap)| \<uint64,(uint64, uint64)\> | no of offsets * 3 * 8  | Sorted (by data offsets) HashMaps (=BTreeMap). Key is the original data offset, value is a tuple of the appropriate (Segment number, offset number) of the appropriate VMI. |
 
-#### encrypted variant
+#### Encrypted variant
 
 | Name                | Type            | Length in bytes       | description       |
 | ------------------- |:---------------:|:---------------------:|:------------------|
@@ -524,7 +503,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 
 ### Version 1
 
-#### unencrypted variant
+#### Unencrypted variant
 
 | Name               | Type            | Length in bytes       | description       |
 | ------------------ |:---------------:|:---------------------:|:------------------|
@@ -536,7 +515,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Chunk offset       | uint64          | 8                     | The appropriate offset where you should start to read inside of the chunk. |
 | Length             | uint64          | 8                     | The length of this part. The length can be greater than the appropriate size of the chunk and overlaps to the next chunk(s). |
 
-#### encrypted variant
+#### Encrypted variant
 
 | Name               | Type            | Length in bytes       | description       |
 | ------------------ |:---------------:|:---------------------:|:------------------|
