@@ -450,6 +450,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Magic bytes       | 0x7a666653      | 4                     | Start value to identify the structure.    |
 | Structure length  | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
 | Structure version | uint8           | 1                     | The structure version. |
+| Object number     | uint64          | 8                     | The number of the appropriate object for this map |
 | ChunkMap (HashMap)| \<uint64,uint8\> | no of chunks * (8+1) | Sorted (by chunk number) HashMap. Key is the chunk number, value is the appropriate samebyte value. |
 
 ### Chunk Deduplication Map
