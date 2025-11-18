@@ -14,7 +14,7 @@ You have several options to do this, but in this tutorial we’ll prefer the mor
 To install cargo (and an appropriate rust compiler) you should follow the instruction at https://rustup.rs (don’t forget to set your PATH variable at the end 😉).
 
 After the installation of cargo / rust you can install the appropriate tools by using the following commands:
-```cargo install zffacquire@2.0.0-rc.1 zffmount@2.0.0-rc.1```
+```cargo install --locked zffacquire@2.0.0-rc.1 zffmount@2.0.0-rc.1```
 
 ## Dump a physical drive
 For this example we imagine that we have an usb drive inserted into our computer (assigned to /dev/sdb).
