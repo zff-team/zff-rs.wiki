@@ -269,7 +269,7 @@ The signature flag shows you, if there is no signature present, or just the hash
 | Header version                | uint8          | 1                    | The header version.                                                                                                        |
 | File number                   | uint64         | 8                    | The current file number of this Container. The first file number is 1.                                                     |
 | File type                     | uint8          | 1                    | The Filetype: see [FileType flags](#file-type-flags) for further information.                                              |
-| File name                     | String         | variable             | The name of this File/Directory/Symlink.                                                                                   |
+| File name                     | PlatformString | variable             | The name of this File/Directory/Symlink.                                                                                   |
 | parent file number            | uint64         | 8                    | The file number of the parent directory. If no parent directory exists for this file, this field contains a 0.       |
 | HashMap: \<metadata extension keys, value\> | \<String, ExtendedValue\> | (\< Length of key \> + \< Length of value \>) * \< Number of entries \> | Contains the extended metadata information (Like the UID or GID of the file on unix systems, see [file metadata extensions](#file-metadata-extended-information)). |
 
