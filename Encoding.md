@@ -21,6 +21,13 @@ The individual data types have different encodings. The following table lists th
 | float64          | 13                                                     |64 bit float: This value is stored in little endian format | 1.05 | TODO |
 | Array and Vector | 14                                                     |For an array/vector, the length - encoded as uint64 - of the array/vector (=number of elements) is again stored followed by the elements themselves. | [u8;3] -> [1, 2, 3] | 0x0300000000000000010203 |
 | bool             | 15                                                     |A boolean value. This is stored as a single byte. 0x00 for false, 0x01 for true. | true | 0x01 |
+| PlatformString   | 16                                                     | PlatformString is a string type for path-bearing values where exact preservation of the source platform representation is required. The raw bytes MUST be preserved exactly during decoding and re-encoding. Decoders SHOULD NOT reject malformed byte sequences solely because they are not valid for the declared encoding. Validation is implementation-specific and may be performed only when converting the value to a displayable string. PlatformStrings SHOULD be used for: <br>
+- file names
+- symlink targets
+- other filesystem-derived strings that require forensic fidelity
+<br>
+String continues to denote a UTF-8 encoded text value intended for normalized,
+human-readable textual content. | "hello" | encoding: unix -> 0x00 length: 0x0500000000000000 string: 0x68656c6c6f2a => 0x00050000000000000068656c6c6f2a |
 | Tuple(A, B)      | -                                                      |A tuple of two elements. The elements are stored in the order they appear in the tuple. | (u8, u16) -> (1, 2) | 0x010000000000000002 |
 
 # how to handle fields with an identifier
