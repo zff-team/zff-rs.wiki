@@ -122,20 +122,54 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | Virtual Object Map Offset						     | uint64           | 8                         | Offset where the virtual object map can be found. |
 | Virtual Object Map Segment number  				 | uint64           | 8                         | Segment number where the virtual object map can be found. |
 
+
+
 ### encrypted variant
 
 | Name                                             | Type             | Length in bytes           | description |
 |--------------------------------------------------|:----------------:|:-------------------------:|:------------|
-| Magic bytes                                      | 0x7A66664C       | 4                         | Start value to identify the footer. |
+| Magic bytes                                      | 0x7a666656       | 4                         | Start value to identify the footer. |
 | footer length                                    | uint64           | 8                         | The length of the footer in bytes, beginning with the number of magic bytes. |
 | footer version                                   | uint8            | 1                         | The footer version. |
 | object number                                    | uint64           | 8                         | The appropriate object number |
 | encryption flag                                  | uint8            | 1                         | The encryption flag. 0 if the data is not encrypted, 1 if the data is encrypted. |
 | encrypted data blob                              | bytes            | variable                  | encrypted data blob, can be decrypted by the appropriate key (of the object header). |
 
+## virtual logical object footer
+
+### Version 1
+
+| Name                                               | Type             | Length in bytes           | description |
+|----------------------------------------------------|:----------------:|:-------------------------:|:------------|
+| Magic bytes                                        | 0x7a666636       | 4                         | Start value to identify the footer. |
+| Footer length                                      | uint64           | 8                         | The length of the footer in bytes, beginning with the number of magic bytes. |
+| Footer version                                     | uint8            | 1                         | The footer version. |
+| Object number                                      | uint64           | 8                         | The appropriate object number |
+| encryption flag                                    | uint8            | 1                         | The encryption flag. 0 if the data is not encrypted, 1 if the data is encrypted. |
+| Creation timestamp                                 | uint64           | 8                         | Contains the UNIX timestamp of the start of the creation of this object.
+| Passive objects                                    | uint64 Array     | number of files * 8       | Contains all objects which are affected by this virtual object.
+| Root directory filenumbers                         | uint64 Array     | number of files * 8       | Contains an array/vector of virtual filenumbers, which lies in the root directory of this virtual logical container |
+| BTreeMap: \<Filenumber, FileHeader segment number\> | \<uint64, uint64\> | \<Number of footers\> * 2*8 | Contains the segment number, where you will find the appropriate FileHeader. The map has to be stored sorted by keys (filenumbers).|
+| BTreeMap: \<Filenumber, FileHeader offsets\>        | \<uint64, uint64\> | \<Number of offsets\> * 2*8 | Contains all offsets (of the appropriate segments) of the start values of the file headers . The map has to be stored sorted by keys (filenumbers). |
+| BTreeMap: \<Filenumber, VirtualLogicalFileFooter segment number\> | \<uint64, uint64\> | \<Number of footers\> * 2*8 | Contains the segment number, where you will find the appropriate VirtualLogicalFileFooter. The map has to be stored sorted by keys (filenumbers). |
+| BTreeMap: \<Filenumber, VirtualLogicalFileFooter offsets\>        | \<uint64, uint64\> | \<Number of offsets\> * 2*8 | Contains all offsets (of the appropriate segments) of the start values of the virtual logical file footers. The map has to be stored sorted by keys (filenumbers). |
+
+
+### encrypted variant
+
+| Name                                             | Type             | Length in bytes           | description |
+|--------------------------------------------------|:----------------:|:-------------------------:|:------------|
+| Magic bytes                                      | 0x7a666636       | 4                         | Start value to identify the footer. |
+| footer length                                    | uint64           | 8                         | The length of the footer in bytes, beginning with the number of magic bytes. |
+| footer version                                   | uint8            | 1                         | The footer version. |
+| object number                                    | uint64           | 8                         | The appropriate object number |
+| encryption flag                                  | uint8            | 1                         | The encryption flag. 0 if the data is not encrypted, 1 if the data is encrypted. |
+| encrypted data blob                              | bytes            | variable                  | encrypted data blob, can be decrypted by the appropriate key (of the object header). |
+
+
 ## File footer
 
-## Version 2
+### Version 2
 
 | Name                        | Type       | Length in bytes | description                                                                                                                    |
 | --------------------------- |:----------:|:---------------:|:------------------------------------------------------------------------------------------------------------------------------ |
@@ -151,6 +185,28 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | Length of data              | uint64     | 8               | The length of the file (uncompressed, unencrypted) in bytes. If the File has type "directory" or "symlink", the size is 0. 	  |
 
 ### encrypted variant
+
+| Name                        | Type       | Length in bytes | description                                                                                                                    |
+| --------------------------- |:----------:|:---------------:|:------------------------------------------------------------------------------------------------------------------------------ |
+| Magic bytes                 | 0x7A666649 | 4               | Start value to identify the footer.                                                                                            |
+| footer length               | uint64     | 8               | The length of the footer in bytes, beginning with the number of magic bytes.                                                   |
+| footer version              | uint8      | 1               | The footer version.                                                                                                            |
+| file number                 | uint64     | 8               | The appropriate file number.
+| encrypted data blob         | bytes      | variable        | encrypted data blob, can be decrypted by the appropriate key (of the object header).                                           |
+
+## Virtual Logical File footer
+
+### Version 1
+
+| Name                        | Type       | Length in bytes | description                                                                                                                    |
+| --------------------------- |:----------:|:---------------:|:------------------------------------------------------------------------------------------------------------------------------ |
+| Magic bytes                 | 0x7a666637 | 4               | Start value to identify the footer.                                                                                            |
+| footer length               | uint64     | 8               | The length of the footer in bytes, beginning with the number of magic bytes.                                                   |
+| footer version              | uint8      | 1               | The footer version.                                                                                                            |
+| file number                 | uint64     | 8               | THe appropriate file number.
+| Hash header v2              | object     | variable        | This header contains the used hash values and algorithm types (hash header version 2 used here).								  |
+| VLFM segment no.            | uint64     | 8               | The segment number of the appropriate VLFM. |
+| VLFM offset                 | uint64     | 8               | The offset (in the segment) of the appropriate VLFM. |
 
 | Name                        | Type       | Length in bytes | description                                                                                                                    |
 | --------------------------- |:----------:|:---------------:|:------------------------------------------------------------------------------------------------------------------------------ |

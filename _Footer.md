@@ -1,1 +1,1 @@
-© 2021-2024 [ph0llux](https://github.com/ph0llux) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+© 2021-2026 [ph0llux](https://github.com/ph0llux) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

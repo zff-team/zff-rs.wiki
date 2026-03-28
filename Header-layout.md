@@ -393,6 +393,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | 0          | physical dump     |
 | 1          | logical container |
 | 2          | virtual object    |
+| 3          | virtual logical object |
 
 ### Object Flags
 
@@ -469,7 +470,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 
 | Name              | Type            | Length in bytes              | description       |
 | ----------------- |:---------------:|:----------------------------:|:------------------|
-| Magic bytes       | <Magic bytes of the appropriate map type>      | 4                     | Start value to identify the structure.    |
+| Magic bytes       | \<Magic bytes of the appropriate map type\>      | 4                     | Start value to identify the structure.    |
 | Structure length  | uint64                                         | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
 | Structure version | uint8                                          | 1                     | The structure version. |
 | Object number     | uint64                                         | 8                     | The number of the appropriate object for this map |
@@ -524,3 +525,50 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
 | Structure version  | uint8           | 1                     | The structure version. |
 | Encrypted Blob     | bytes          | variable               | Encrypted data blob. |
+
+## Virtual logical file map (VLFM)
+
+### Version 1
+
+#### Unencrypted variant
+
+| Name               | Type            | Length in bytes       | description       |
+| ------------------ |:---------------:|:---------------------:|:------------------|
+| Magic bytes        | 0x7a666637      | 4                     | Start value to identify the structure.    |
+| Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version  | uint8           | 1                     | The structure version. |
+| Extends            | BTreeMap\<uint64, VLFE\>          | variable                     | a mapping from virtual file offset to original file offsets |
+
+#### Encrypted variant
+
+| Name               | Type            | Length in bytes       | description       |
+| ------------------ |:---------------:|:---------------------:|:------------------|
+| Magic bytes        | 0x7a666637      | 4                     | Start value to identify the structure.    |
+| Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version  | uint8           | 1                     | The structure version. |
+| Encrypted Blob     | bytes          | variable               | Encrypted data blob. |
+
+## Virtual Logical File Extent (VLFE)
+
+### Version 1
+
+#### Unencrypted variant
+
+| Name                 | Type            | Length in bytes       | description       |
+| ------------------   |:---------------:|:---------------------:|:------------------|
+| Magic bytes          | 0x7a666638      | 4                     | Start value to identify the structure.    |
+| Structure length     | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes. |
+| Structure version    | uint8           | 1                     | The structure version. |
+| Source object number | uint64          | 8                     | The appropriate source object of the underlying data. |
+| Source file number   | uint64          | 8                     | The appropriate source file number of the underlying data (in case that the source object is a physical object, the filenumber should be 0). |
+| Source offset        | uint64          | 8                     | The source offset of the underlying file. This is relative to the start of the file, not to the appropriate segment. |
+| Length               | uint64          | 8                     | The length of the appropriate data section. |
+
+#### Encrypted variant
+
+| Name               | Type            | Length in bytes       | description       |
+| ------------------ |:---------------:|:---------------------:|:------------------|
+| Magic bytes        | 0x7a666638      | 4                     | Start value to identify the structure. |
+| Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes. |
+| Structure version  | uint8           | 1                     | The structure version. |
+| Encrypted Blob     | Bytes           | variable              | Encrypted data blob. | 
