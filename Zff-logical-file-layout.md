@@ -38,7 +38,7 @@ This file contains only the data of this file. The data are chunked.
 | Name                |      Type               | Length in bytes         | description                                       |
 |---------------------|:-----------------------:|:-----------------------:|:--------------------------------------------------|
 | Chunk header        | Chunk header object     | Variable                | The chunk header for this symlink.                |
-| Path to linked file | String                  | Variable                | The path to the file where this symlink links to. | 
+| Path to linked file | PlatformString                  | Variable                | The path to the file where this symlink links to. | 
 
 More than one chunk header \<-\> "Path to linked file" array combination may occur if there is a very large number of files in the directory, or a very small chunk size is chosen. After all, the data is simply chunked.
 
