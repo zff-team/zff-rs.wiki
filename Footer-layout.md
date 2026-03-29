@@ -210,7 +210,7 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 
 | Name                        | Type       | Length in bytes | description                                                                                                                    |
 | --------------------------- |:----------:|:---------------:|:------------------------------------------------------------------------------------------------------------------------------ |
-| Magic bytes                 | 0x7A666649 | 4               | Start value to identify the footer.                                                                                            |
+| Magic bytes                 | 0x7a666637 | 4               | Start value to identify the footer.                                                                                            |
 | footer length               | uint64     | 8               | The length of the footer in bytes, beginning with the number of magic bytes.                                                   |
 | footer version              | uint8      | 1               | The footer version.                                                                                                            |
 | file number                 | uint64     | 8               | The appropriate file number.

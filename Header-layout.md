@@ -524,51 +524,31 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Magic bytes        | 0x7a666676      | 4                     | Start value to identify the structure.    |
 | Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
 | Structure version  | uint8           | 1                     | The structure version. |
-| Encrypted Blob     | bytes          | variable               | Encrypted data blob. |
+| Encrypted Blob     | bytes           | variable               | Encrypted data blob. |
 
 ## Virtual logical file map (VLFM)
 
 ### Version 1
 
-#### Unencrypted variant
-
 | Name               | Type            | Length in bytes       | description       |
 | ------------------ |:---------------:|:---------------------:|:------------------|
-| Magic bytes        | 0x7a666637      | 4                     | Start value to identify the structure.    |
+| Magic bytes        | 0x7a666638      | 4                     | Start value to identify the structure.    |
 | Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
 | Structure version  | uint8           | 1                     | The structure version. |
-| Extends            | BTreeMap\<uint64, VLFE\>          | variable                     | a mapping from virtual file offset to original file offsets |
+| Extends            | BTreeMap\<uint64, VLFE\>                | variable                     | a mapping from virtual file offset to original file offsets |
 
-#### Encrypted variant
+This structure doesn't need a separate encryption: VLFM is always a part of a virtual logical file header.
 
-| Name               | Type            | Length in bytes       | description       |
-| ------------------ |:---------------:|:---------------------:|:------------------|
-| Magic bytes        | 0x7a666637      | 4                     | Start value to identify the structure.    |
-| Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
-| Structure version  | uint8           | 1                     | The structure version. |
-| Encrypted Blob     | bytes          | variable               | Encrypted data blob. |
+#### Virtual Logical File Extent (VLFE)
 
-## Virtual Logical File Extent (VLFE)
-
-### Version 1
-
-#### Unencrypted variant
+This is part of VLFM and will be encoded/stored as a tuple of values. VLFE is not a separate structure, so
+VLFE doesn't contain a separate structure header or similar overhead.
 
 | Name                 | Type            | Length in bytes       | description       |
 | ------------------   |:---------------:|:---------------------:|:------------------|
-| Magic bytes          | 0x7a666638      | 4                     | Start value to identify the structure.    |
-| Structure length     | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes. |
-| Structure version    | uint8           | 1                     | The structure version. |
 | Source object number | uint64          | 8                     | The appropriate source object of the underlying data. |
 | Source file number   | uint64          | 8                     | The appropriate source file number of the underlying data (in case that the source object is a physical object, the filenumber should be 0). |
 | Source offset        | uint64          | 8                     | The source offset of the underlying file. This is relative to the start of the file, not to the appropriate segment. |
 | Length               | uint64          | 8                     | The length of the appropriate data section. |
 
-#### Encrypted variant
-
-| Name               | Type            | Length in bytes       | description       |
-| ------------------ |:---------------:|:---------------------:|:------------------|
-| Magic bytes        | 0x7a666638      | 4                     | Start value to identify the structure. |
-| Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes. |
-| Structure version  | uint8           | 1                     | The structure version. |
-| Encrypted Blob     | Bytes           | variable              | Encrypted data blob. | 
+This structure doesn't need a separate encryption: VLFM is always a part of a virtual logical file header.
