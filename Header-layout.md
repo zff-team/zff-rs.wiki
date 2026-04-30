@@ -476,56 +476,6 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Object number     | uint64                                         | 8                     | The number of the appropriate object for this map |
 | Encrypted blob    | bytes                                          | variable              | Encrypted data blob.    |
 
-
-## Virtual object map
-
-### Version 1
-
-#### Unencrypted variant
-
-| Name                | Type            | Length in bytes       | description       |
-| ------------------- |:---------------:|:---------------------:|:------------------|
-| Magic bytes         | 0x7a666631      | 4                     | Start value to identify the structure. |
-| Structure length    | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
-| Structure version   | uint8           | 1                     | The structure version. |
-| Number of offsetmaps| uint64          | 8                     | The number of offsetmaps (sorted). |
-| OffsetMap(s)(BTreeMap)| \<uint64,(uint64, uint64)\> | no of offsets * 3 * 8  | Sorted (by data offsets) HashMaps (=BTreeMap). Key is the original data offset, value is a tuple of the appropriate (Segment number, offset number) of the appropriate VMI. |
-
-#### Encrypted variant
-
-| Name                | Type            | Length in bytes       | description       |
-| ------------------- |:---------------:|:---------------------:|:------------------|
-| Magic bytes         | 0x7a666631      | 4                     | Start value to identify the structure. |
-| Structure length    | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
-| Structure version   | uint8           | 1                     | The structure version. |
-| Encrypted Blob      | bytes           | variable              | Encrypted data blob. |
-
-
-## Virtual mapping information (VMI)
-
-### Version 1
-
-#### Unencrypted variant
-
-| Name               | Type            | Length in bytes       | description       |
-| ------------------ |:---------------:|:---------------------:|:------------------|
-| Magic bytes        | 0x7a666676      | 4                     | Start value to identify the structure.    |
-| Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
-| Structure version  | uint8           | 1                     | The structure version. |
-| object number      | uint64          | 8                     | The number of the affected object of the chunk. This is necessary for encrypted chunks. |
-| Start chunk number | uint64          | 8                     | The number of the first affected chunk.
-| Chunk offset       | uint64          | 8                     | The appropriate offset where you should start to read inside of the chunk. |
-| Length             | uint64          | 8                     | The length of this part. The length can be greater than the appropriate size of the chunk and overlaps to the next chunk(s). |
-
-#### Encrypted variant
-
-| Name               | Type            | Length in bytes       | description       |
-| ------------------ |:---------------:|:---------------------:|:------------------|
-| Magic bytes        | 0x7a666676      | 4                     | Start value to identify the structure.    |
-| Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
-| Structure version  | uint8           | 1                     | The structure version. |
-| Encrypted Blob     | bytes           | variable               | Encrypted data blob. |
-
 ## Virtual logical file map (VLFM)
 
 ### Version 1
@@ -535,9 +485,18 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Magic bytes        | 0x7a666638      | 4                     | Start value to identify the structure.    |
 | Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
 | Structure version  | uint8           | 1                     | The structure version. |
+| Filenumber         | uint64          | 8                     | The corresponding file number. |
 | Extends            | BTreeMap\<uint64, VLFE\>                | variable                     | a mapping from virtual file offset to original file offsets |
 
-This structure doesn't need a separate encryption: VLFM is always a part of a virtual logical file header.
+#### encrypted variant
+
+| Name               | Type            | Length in bytes       | description       |
+| ------------------ |:---------------:|:---------------------:|:------------------|
+| Magic bytes        | 0x7a666638      | 4                     | Start value to identify the structure.    |
+| Structure length   | uint64          | 8                     | The length of the structure in bytes, beginning with the number of magic bytes.    |
+| Structure version  | uint8           | 1                     | The structure version. |
+| Filenumber         | uint64          | 8                     | The corresponding file number. |
+| encrypted data blob | bytes           | variable              | encrypted data blob, can be decrypted by the appropriate key (of the object header). |
 
 #### Virtual Logical File Extent (VLFE)
 
@@ -551,4 +510,4 @@ VLFE doesn't contain a separate structure header or similar overhead.
 | Source offset        | uint64          | 8                     | The source offset of the underlying file. This is relative to the start of the file, not to the appropriate segment. |
 | Length               | uint64          | 8                     | The length of the appropriate data section. |
 
-This structure doesn't need a separate encryption: VLFM is always a part of a virtual logical file header.
+This structure doesn't need a separate encryption: VLFE is always a part of a VLFM.
