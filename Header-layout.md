@@ -393,7 +393,6 @@ To avoid different types in zff, the value is always stored as a byte array.
 | 0          | physical dump     |
 | 1          | logical container |
 | 2          | virtual object    |
-| 3          | virtual logical object |
 
 ### Object Flags
 
@@ -476,7 +475,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Object number     | uint64                                         | 8                     | The number of the appropriate object for this map |
 | Encrypted blob    | bytes                                          | variable              | Encrypted data blob.    |
 
-## Virtual logical file map (VLFM)
+## Virtual file map (VFM)
 
 ### Version 1
 
@@ -498,10 +497,10 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Filenumber         | uint64          | 8                     | The corresponding file number. |
 | encrypted data blob | bytes           | variable              | encrypted data blob, can be decrypted by the appropriate key (of the object header). |
 
-#### Virtual Logical File Extent (VLFE)
+#### Virtual Logical File Extent (VFE)
 
-This is part of VLFM and will be encoded/stored as a tuple of values. VLFE is not a separate structure, so
-VLFE doesn't contain a separate structure header or similar overhead.
+This is part of VFM and will be encoded/stored as a tuple of values. VFE is not a separate structure, so
+VFE doesn't contain a separate structure header or similar overhead.
 
 | Name                 | Type            | Length in bytes       | description       |
 | ------------------   |:---------------:|:---------------------:|:------------------|
@@ -510,4 +509,4 @@ VLFE doesn't contain a separate structure header or similar overhead.
 | Source offset        | uint64          | 8                     | The source offset of the underlying file. This is relative to the start of the file, not to the appropriate segment. |
 | Length               | uint64          | 8                     | The length of the appropriate data section. |
 
-This structure doesn't need a separate encryption: VLFE is always a part of a VLFM.
+This structure doesn't need a separate encryption: VFE is always a part of a VFM.

@@ -175,8 +175,9 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | footer version              | uint8      | 1               | The footer version.                                                                                                            |
 | file number                 | uint64     | 8               | THe appropriate file number.
 | Hash header v2              | object     | variable        | This header contains the used hash values and algorithm types (hash header version 2 used here).								  |
-| VLFM segment no.            | uint64     | 8               | The segment number of the appropriate VLFM. |
-| VLFM offset                 | uint64     | 8               | The offset (in the segment) of the appropriate VLFM. |
+| Length of data              | uint64     | 8               | The length of this (virtual) file. |
+| virtual file footer content flag | uint8 | 1               | See [Virtual File Footer Content Flag](#virtual-file-footer-content-flag) for details. |
+| content                     | depends on flag value | variable |
 
 #### encrypted variant
 
@@ -187,3 +188,45 @@ The object footer contains all offsets (or startpoints) for the appropriate chun
 | footer version              | uint8      | 1               | The footer version.                                                                                                            |
 | file number                 | uint64     | 8               | The appropriate file number.
 | encrypted data blob         | bytes      | variable        | encrypted data blob, can be decrypted by the appropriate key (of the object header).                                           |
+
+#### Virtual File Footer Content Flag
+
+| flag value | description                 |
+| ---------- |:---------------------------:|
+| 00000000   | Contains VFM               |
+| 00000001   | Contains directory filenumbers (inline) |
+| 00000002   | Contains a path to linked file of a symlink (inline) |
+| 00000003   | Contains hardlink filenumber (inline) |
+| 00000004   | Contains rdev-id and special filetype flag (inline) |
+
+##### VFM (Virtual File Map) Information (0x00000000)
+
+| Name                        | Type       | Length in bytes | description                                                                                                                    |
+| --------------------------- |:----------:|:---------------:|:------------------------------------------------------------------------------------------------------------------------------ |
+| VFM segment no.            | uint64     | 8               | The segment number of the appropriate VLFM. |
+| VFM offset                 | uint64     | 8               | The offset (in the segment) of the appropriate VLFM. |
+
+##### Directory filenumber (0x00000001)
+
+| Name                        | Type       | Length in bytes | description                                                                                                                    |
+| --------------------------- |:----------:|:---------------:|:------------------------------------------------------------------------------------------------------------------------------ |
+| filenumbers                 | Array/Vector of uint64       | Variable                | An array which contains the appropriate filenumbers of all children of this directory. |
+
+##### Symlink (0x00000002)
+
+| Name                        | Type       | Length in bytes | description                                                                                                                    |
+| --------------------------- |:----------:|:---------------:|:------------------------------------------------------------------------------------------------------------------------------ |
+| Path to linked file | PlatformString                  | Variable                | The path to the file where this symlink links to. | 
+
+##### hardlink (0x00000003)
+
+| Name                        | Type       | Length in bytes | description                                                                                                                    |
+| --------------------------- |:----------:|:---------------:|:------------------------------------------------------------------------------------------------------------------------------ |
+| file number         | uint64                  | 8                       | contains the file number to the file of the twin object   | 
+
+##### Special file (0x00000004)
+
+| Name                        | Type       | Length in bytes | description                                                                                                                    |
+| --------------------------- |:----------:|:---------------:|:------------------------------------------------------------------------------------------------------------------------------ |
+| rdev-id               | uint64                  | 8                       | The device ID of the originally (special) file.           |
+| special filetype flag | uint8                   | 1                       | 0 if fifo-, 1 if char-, 2 if it's a block-device and 3 if it is a socket. | 
