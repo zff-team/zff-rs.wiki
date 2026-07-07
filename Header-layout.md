@@ -209,6 +209,14 @@ But you are not obliged to specify an "examiner name". Then the hashmap is corre
 |   "no"     | If you want to store some additional notes. |
 |   "tn"     | The name of the appropriate extraction tool. E.g. "zffacquire" |
 |   "tv"     | The version of the appropriate extraction tool. E.g. "1.0.1-beta.1" |
+|   "lss"    | The logical sector size of the source device in bytes. E.g. "512" or "4096". |
+|   "pss"    | The physical sector size of the source device in bytes. E.g. "4096". |
+|   "mdl"    | The model name/number of the source device. |
+|   "sn"     | The serial number of the source device. |
+|   "fw"     | The firmware version of the source device. |
+|   "mt"     | The media type of the source device. E.g. "hdd", "ssd", "nvme", "usb", "sd", "emmc". |
+|   "is"     | The input source path of the acquired device. E.g. "/dev/sda" or "\\.\PhysicalDrive0". |
+|   "os"     | The operating system/platform the acquisition tool ran on. E.g. "Linux 6.8.0-49-generic", "Windows 10 22H2". |
 
 ## Hash header
 
