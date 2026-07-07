@@ -401,6 +401,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | 00000000   | No flag is set              |
 | 00000001   | encryption flag is set      |
 | 00000010   | hash value signature flag is set |
+| 00000100   | this object is a "passive only" object and should be interpreted by a higher leveled virtual object |
 
 ### Chunk Flags
 
