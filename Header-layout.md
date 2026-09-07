@@ -17,7 +17,9 @@ The following table shows you which header starts with which magic bytes:
 | 0x7A666666  | [File header](#file-header) |
 | 0x7A66664F  | [Object header](#object-header) |
 | 0x7A666643  | [Chunk header](#chunk-header) |
-| 0x7a666678  | [ChunkMap](#chunk-map) |
+| 0x7a666678  | [Chunk Header Map](#chunk-header-map) |
+| 0x7a666653  | [Chunk Samebytes Map](#chunk-samebytes-map) |
+| 0x7a666644  | [Chunk Deduplication Map](#chunk-deduplication-map) |
 
 
 Some header contains structure objects. Each structure starts with a sequence of magic bytes too:
@@ -25,14 +27,16 @@ Some header contains structure objects. Each structure starts with a sequence of
 | Magic bytes | structure type                                      |
 |:-----------:|:---------------------------------------------------:|
 | 0x6b646670  | [KDF structure PBKDF2/SHA256](#kdf-structure-pbkdf2--sha256) |
-| 0x6b646670  | [KDF structure Scrypt](#kdf-structure-scrypt) |
+| 0x6b646673  | [KDF structure Scrypt](#kdf-structure-scrypt) |
+| 0x6b646661  | [KDF structure argon2id](#kdf-structure-argon2id) |
 | 0x7a666648  | [Hash value structure](#hash-value-structure) |
+| 0x7a666638  | [Virtual file map (VFM)](#virtual-file-map-vfm) |
 
 
 ### Header length
 
 The header length is the length of the header in bytes, including the magic bytes, the header length itself,
-the header version and all other content. A good example for this is the [compression header](#compression-header), which has a header length of exactly 15 bytes.
+the header version and all other content. A good example for this is the [compression header](#compression-header), which has a header length of exactly 19 bytes.
 
 ## Main header / Zff magic bytes
 
@@ -154,9 +158,10 @@ This structure contains all appropriate information used for the PBE method PBKD
 |-----------------------------|:----------:|:---------------:|:------------|
 | Magic bytes                 | 0x6b646661 | 4               | Start value to identify the structure. |
 | structure length            | uint64     | 8               | The length of the structure in bytes, beginning with the number of magic bytes. |
-| mem_cost                    | uint32     | 4               | The mem_cost parameter of argon2id. |
-| lanes                       | uint32     | 4               | The lanes parameter. |
-| salt                        | bytes      | 32              | the salt, used for the Scrypt-AES algorithm. |
+| mem_cost                    | uint32     | 4               | The mem_cost (memory cost) parameter of argon2id. |
+| lanes                       | uint32     | 4               | The lanes (parallelism) parameter. |
+| iterations                  | uint32     | 4               | The iterations (time cost) parameter of argon2id. |
+| salt                        | bytes      | 32              | the salt, used for the Argon2id-AES algorithm. |
 
 
 ## Compression header
@@ -378,7 +383,7 @@ To avoid different types in zff, the value is always stored as a byte array.
 | Flags                 | uint8      | 1               |              | flag to identify, if an encryption header is present - see [encryption flag](#encryption-flag) for more information. |
 | Encryption header     | object     | variable        | :ballot_box_with_check: |The encryption header (if present). This header is **optional**. For further information about this header, see [encryption header](#encryption-header-layout). |
 | Chunk size            | uint64     | 8               |              | The target chunk size for the data. 32768 bytes is the default value and a good compromise between image/file size, the compression ratio and the reading/writing performance. However, this value represents the size of the data that is read at once and stored in a chunk. Since the data in the chunk may still be compressed and encrypted, this value may differ from the "real" chunk size. See also [Chunking](https://zff.dev/docs/chunking) |
-| Compression header    | object     | 15              |              | The compression header contains several information about the used compression algorithm for this object. See [compression header](#compression-header-layout) for more details. |
+| Compression header    | object     | 19              |              | The compression header contains several information about the used compression algorithm for this object. See [compression header](#compression-header-layout) for more details. |
 | Description header    | object     | variable        |              | The description header contains optional information about the case and the acquistion (e.g. "case number, examiner name, acqusition dates", ...). See [description header](#description-header-layout) for details. Description header version 2 has to be used here. |
 | Object type           | uint8      | 1               |              | The type of this object. See [Object type](#object-type) for further information.   |
 

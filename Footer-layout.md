@@ -11,6 +11,8 @@ Each footer (even if each is embedded in another) starts with a sequence of magi
 | 0x7a666650  | [Physical object footer](#physical-object-footer) |
 | 0x7A66664C  | [Logical object footer](#logical-object-footer) |
 | 0x7A666649  | [File footer](#file-footer) |
+| 0x7a666636  | [Virtual object footer](#virtual-object-footer) |
+| 0x7a666637  | [Virtual File footer](#virtual-file-footer) |
 
 ## Main footer
 
